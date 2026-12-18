@@ -3,7 +3,7 @@
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (e) {}
 
 // Cambia la versión cada vez que actualices la app para forzar la recarga en el iPhone
-const CACHE = 'm7-v26';
+const CACHE = 'm7-v27';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'audio/fx/campana_inicio.mp3', 'audio/fx/campana_fin.mp3', 'audio/fx/tablas.mp3'];
 

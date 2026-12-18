@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MENTALIDAD 7</title>
-<meta name="theme-color" content="#F2F2F7">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F2F7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mentalidad 7">
 <meta name="description" content="Disciplina, conciencia y decisión.">
-<link rel="apple-touch-icon" href="icons/icon-180.png?v=25">
-<link rel="icon" type="image/png" href="icons/icon-32.png?v=25">
+<link rel="apple-touch-icon" href="icons/icon-180.png?v=27">
+<link rel="icon" type="image/png" href="icons/icon-32.png?v=27">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +22,7 @@
 :root{
   --bg:#F2F2F7;--card:#FFFFFF;--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.08);--fill3:rgba(120,120,128,.18);
   --txt:#000;--txt2:rgba(60,60,67,.6);--txt3:rgba(60,60,67,.3);--sep:rgba(60,60,67,.16);
+  --card2:#fff;--press:#E5E5EA;--ring:#C7C7CC;--txtsec:#3c3c43;--glass:rgba(255,255,255,.8);--glass2:rgba(255,255,255,.92);--bgS:#fff;
   --blue:#007AFF;--green:#34C759;--red:#FF3B30;--orange:#FF9500;--yellow:#FFCC00;--purple:#AF52DE;--indigo:#5856D6;--pink:#FF2D55;--teal:#30B0C7;--gold:#C9A227;
   --c:var(--blue);--cg:rgba(0,122,255,.12);
   --r:22px;--ease:cubic-bezier(.25,.8,.25,1);--spring:cubic-bezier(.34,1.45,.64,1);
@@ -75,7 +78,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 .screen.fade{transform:scale(.99)}
 .screen>*{max-width:680px;margin-left:auto;margin-right:auto}
 .rv{opacity:0}
-.screen.on .rv{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*45ms + 40ms)}
+.screen.on .rv{animation:rise .4s var(--ease) both;animation-delay:calc(var(--i,0)*30ms)}
 @keyframes rise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 
 /* ---------- Barra superior ---------- */
@@ -133,7 +136,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 .list{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:none}
 .list-h{font-size:13px;color:var(--txt2);text-transform:uppercase;margin:22px 16px 7px;letter-spacing:.01em}
 .cell{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 14px 10px 14px;background:var(--card);transition:background .15s}
-.cell:active{background:#E5E5EA}
+.cell:active{background:var(--press)}
 .cell+.cell::before{content:"";position:absolute;top:0;left:62px;right:0;height:.5px;background:var(--sep)}
 .cell .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
 .cell .ic svg{width:20px;height:20px;stroke-width:2.1}
@@ -174,18 +177,18 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   padding:13px 14px;outline:none;transition:box-shadow .2s,background .2s;-webkit-appearance:none}
 .field.center{text-align:center}
 textarea{min-height:120px;resize:none}
-.field:focus,textarea:focus{background:#fff;box-shadow:0 0 0 2px var(--c)}
+.field:focus,textarea:focus{background:var(--card2);box-shadow:0 0 0 2px var(--c)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;outline:none;margin:18px 0 8px;
   background:linear-gradient(90deg,var(--c) var(--p,50%),var(--fill3) var(--p,50%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 .5px 4px rgba(0,0,0,.12),0 6px 13px rgba(0,0,0,.12)}
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:14px;padding:2px;border-radius:10px;background:var(--fill)}
 .seg button{padding:9px;border-radius:8px;border:0;background:transparent;font-size:15px;font-weight:500;transition:all .25s var(--ease)}
-.seg button.on{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);font-weight:600;color:var(--green)}
+.seg button.on{background:var(--card2);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);font-weight:600;color:var(--green)}
 .seg button.on.no{color:var(--red)}
 .dec{font-size:17px;margin-top:8px;line-height:1.4}
 .goal{display:flex;gap:12px;align-items:center;margin-top:10px}
-.chk{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #C7C7CC;background:transparent;padding:0;display:grid;place-items:center;transition:all .25s var(--spring)}
+.chk{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid var(--ring);background:transparent;padding:0;display:grid;place-items:center;transition:all .25s var(--spring)}
 .chk svg{width:14px;height:14px;stroke:#fff;stroke-width:3.2;opacity:0}
 .chk.on{background:var(--c);border-color:var(--c)}.chk.on svg{opacity:1}
 .mic{width:40px;height:40px;border-radius:50%;border:0;background:var(--fill);color:var(--blue);display:grid;place-items:center;flex:none}
@@ -217,17 +220,17 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .prim-list div{padding:12px 14px;border-bottom:.5px solid var(--sep);font-size:14px;color:var(--txt2);animation:rise .4s var(--ease) both}
 
 /* ---------- Splash ---------- */
-#splash{position:fixed;inset:0;bottom:calc(0px - var(--gap));z-index:90;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .55s ease,transform .7s var(--ease)}
+#splash{position:fixed;inset:0;bottom:calc(0px - var(--gap));z-index:90;background:var(--bgS);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .3s ease,transform .4s var(--ease)}
 #splash.out{opacity:0;transform:scale(1.05);pointer-events:none}
-#splash img{width:112px;border-radius:26px;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 14px 34px rgba(0,0,0,.14);animation:spIn 1s var(--spring) both}
-#splash h1{font-size:28px;font-weight:700;letter-spacing:-.02em;animation:spUp .6s var(--ease) .45s both}
-#splash small{color:var(--txt2);font-size:13px;letter-spacing:.02em;animation:spUp .6s var(--ease) .7s both}
+#splash img{width:112px;border-radius:26px;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 14px 34px rgba(0,0,0,.14);animation:spIn .45s var(--spring) both}
+#splash h1{font-size:28px;font-weight:700;letter-spacing:-.02em;animation:spUp .35s var(--ease) .1s both}
+#splash small{color:var(--txt2);font-size:13px;letter-spacing:.02em;animation:spUp .35s var(--ease) .18s both}
 @keyframes spIn{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
 @keyframes spUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* ---------- Aviso y celebración ---------- */
 #toast{position:fixed;left:50%;top:calc(var(--top) + 10px);z-index:100;transform:translate(-50%,-30px) scale(.96);opacity:0;pointer-events:none;padding:12px 18px;border-radius:999px;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--txt);
+  background:var(--glass2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--txt);
   font-weight:600;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.14);transition:transform .45s var(--spring),opacity .25s;max-width:92vw;text-align:center}
 #toast.on{transform:translate(-50%,0);opacity:1}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
@@ -236,9 +239,9 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 
 /* ---------- Barra inferior flotante ---------- */
 .tabbar{position:fixed;left:14px;right:14px;bottom:calc(max(10px, var(--bot) - 14px) - var(--gap));z-index:30;display:flex;padding:5px;border-radius:32px;max-width:520px;margin:0 auto;
-  background:rgba(255,255,255,.8);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+  background:var(--glass);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
   border:.5px solid rgba(0,0,0,.07);box-shadow:0 8px 30px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.05);transition:transform .45s var(--ease),opacity .3s}
-.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;color:#3c3c43;font-size:10px;font-weight:600;border-radius:27px;transition:color .2s,background .25s}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;color:var(--txtsec);font-size:10px;font-weight:600;border-radius:27px;transition:color .2s,background .25s}
 .tabbar a svg{width:24px;height:24px;stroke-width:2}
 .tabbar a.on{color:var(--blue);background:var(--fill)}
 .tabbar a:active svg{transform:scale(.9)}
@@ -260,7 +263,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 .mov{margin-top:18px;text-align:left}.mov .chips{margin-top:10px}
 .mov .chip.on{background:var(--green)}
 .card.full{position:fixed;inset:0;bottom:calc(0px - var(--gap));z-index:50;margin:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;
-  padding:calc(var(--top) + 24px) 22px calc(var(--bot) + 24px);background:#fff;box-shadow:none;animation:ovlIn .4s var(--ease) both}
+  padding:calc(var(--top) + 24px) 22px calc(var(--bot) + 24px);background:var(--card);box-shadow:none;animation:ovlIn .4s var(--ease) both}
 .card.full .nofull,.card.full>.eyebrow:first-child{display:none!important}
 .card.full .tring{width:min(80vw,360px);height:min(80vw,360px)}
 .card.full .tring .trk,.card.full .tring .prg{stroke-width:11}
@@ -272,7 +275,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 #hiCfg{text-align:left}
 .stepper{display:flex;align-items:center;gap:4px;background:var(--fill);border-radius:10px;padding:3px}
 .stepper button{width:44px;height:36px;border-radius:8px;border:0;background:transparent;font-size:24px;color:var(--txt)}
-.stepper button:active{background:#fff}
+.stepper button:active{background:var(--card2)}
 .stepper b{min-width:44px;text-align:center;font:700 24px var(--rnd);color:var(--c)}
 .breath{width:180px;height:180px;border-radius:50%;margin:54px auto 60px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:var(--indigo);
   background:radial-gradient(circle at 35% 30%,rgba(88,86,214,.22),rgba(88,86,214,.08) 60%,rgba(88,86,214,.04));box-shadow:0 0 0 10px rgba(88,86,214,.05),0 0 0 22px rgba(88,86,214,.03);transition:transform 4s linear}
@@ -329,7 +332,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 .rem-in{position:relative;z-index:1;display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--card);transition:transform .3s var(--ease)}
 .rem.open .rem-in{transform:translateX(-92px)}
 .rem+.rem .rem-in::before{content:"";position:absolute;top:0;left:52px;right:0;height:.5px;background:var(--sep)}
-.rem-c{flex:none;width:24px;height:24px;margin-top:1px;padding:0;border-radius:50%;border:1.8px solid #C7C7CC;display:grid;place-items:center;transition:all .3s var(--spring);background:transparent}
+.rem-c{flex:none;width:24px;height:24px;margin-top:1px;padding:0;border-radius:50%;border:1.8px solid var(--ring);display:grid;place-items:center;transition:all .3s var(--spring);background:transparent}
 .rem-c svg{width:13px;height:13px;stroke:#fff;stroke-width:3.4;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .35s .08s var(--ease)}
 .rem.done .rem-c{border-color:var(--blue);background:var(--blue);transform:scale(1.06)}
 .rem.done .rem-c svg{stroke-dashoffset:0}
@@ -404,7 +407,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 .guide-step{display:flex;gap:14px;padding:16px;border-radius:16px;background:var(--card);margin-bottom:10px;box-shadow:none}
 .guide-step .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:700 15px var(--rnd)}
 .guide-step b{display:block;font-size:17px;font-weight:600;margin-bottom:4px}
-.guide-step p,.guide-step li{font-size:14px;color:#3c3c43;line-height:1.5}
+.guide-step p,.guide-step li{font-size:14px;color:var(--txtsec);line-height:1.5}
 .guide-step ul{padding-left:18px;margin-top:6px}
 .guide-step code{font:13px ui-monospace,Menlo,monospace;background:var(--fill);padding:2px 6px;border-radius:6px;color:var(--txt);-webkit-user-select:all;user-select:all}
 .copy-box{display:flex;gap:8px;align-items:center;margin-top:8px}
@@ -432,7 +435,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 .sheet h2{font-size:28px;font-weight:700;letter-spacing:-.025em;margin:4px 0 14px}
 .form2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .form2 label{font-size:13px;color:var(--txt2);font-weight:500}
-.form2 .field{margin-top:6px;background:#fff}
+.form2 .field{margin-top:6px;background:var(--card2)}
 
 @media (min-width:700px){.metrics{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -461,7 +464,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 
 /* ---------- Mentalidad: tarjetas minimalistas ---------- */
 .act{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px;border-radius:var(--r);background:var(--card);transition:transform .2s var(--ease),background .15s}
-.act:active{transform:scale(.985);background:#F7F7F9}
+.act:active{transform:scale(.985);background:var(--press)}
 .act-ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--cg);color:var(--c)}
 .act-ic svg{width:24px;height:24px;stroke-width:2}
 .act-tx{flex:1;min-width:0}
@@ -501,6 +504,72 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 .hk-empty b{display:block;font-size:17px;font-weight:600}.hk-empty small{display:block;font-size:14px;color:var(--txt2);margin-top:2px}
 .icon-btn.spin svg{animation:spin .8s linear infinite}
 .guide-step p b,.guide-step li b{display:inline;font-size:inherit;font-weight:600;margin:0}
+
+/* ---------- Deslizar hacia abajo para actualizar ---------- */
+#ptr{position:fixed;left:50%;top:calc(var(--top) + 4px);z-index:45;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:var(--card2);color:var(--txt2);box-shadow:0 2px 10px rgba(0,0,0,.14);opacity:0;transform:translate(-50%,0);transition:opacity .2s,transform .3s var(--ease);pointer-events:none}
+#ptr svg{width:19px;height:19px;stroke-width:2.3}
+#ptr.listo{color:var(--blue)}
+#ptr.girando svg{animation:spin .8s linear infinite}
+
+/* ---------- Tareas con fecha, hora y repetición ---------- */
+.rem-b{flex:1;min-width:0}
+.rem-m{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:3px;font-size:13px;color:var(--txt2)}
+.rem-m span{display:inline-flex;align-items:center;gap:3px}
+.rem-m svg{width:12px;height:12px;stroke-width:2.4}
+.rem-m .venc{color:var(--red)}
+.rem-m .rach{color:var(--orange);font-weight:600}
+.rem-i{flex:none;width:30px;height:30px;margin:-4px -6px 0 0;border:0;background:none;color:var(--blue);display:grid;place-items:center;opacity:.9}
+.rem-i svg{width:21px;height:21px;stroke-width:1.9}
+.rem.done .rem-i{display:none}
+.rem-sec{font-size:13px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.01em;margin:18px 16px 7px}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;margin:-2px -4px 14px}
+.sheet-h b{font-size:17px;font-weight:600}
+.sheet-h .link-btn{margin:0;padding:6px 4px;font-size:17px}
+.sheet-h .link-btn.fuerte{font-weight:600}
+.grp{background:var(--card);border-radius:12px;overflow:hidden;margin-top:12px}
+.grow{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 14px;position:relative}
+.grow+.grow::before{content:"";position:absolute;top:0;left:56px;right:0;height:.5px;background:var(--sep)}
+.grow .gic{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--c);color:#fff}
+.grow .gic svg{width:17px;height:17px;stroke-width:2.2}
+.grow>span:nth-child(2){flex:1;font-size:17px}
+.grow input,.grow select{border:0;background:var(--fill);color:var(--txt);font:15px var(--sys);padding:7px 10px;border-radius:8px;outline:none;-webkit-appearance:none;appearance:none;min-width:0;max-width:52%}
+.grow input:invalid{color:var(--txt3)}
+.tar-txt{width:100%;background:var(--card);border:0;border-radius:12px;color:var(--txt);font:17px var(--sys);padding:14px;outline:none}
+.btn.borrar{background:var(--card);color:var(--red);margin-top:16px}
+
+/* ---------- Mi registro: patrones ---------- */
+.pat{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:.5px solid var(--sep);font-size:15px;line-height:1.4}
+.pat:last-child{border:0;padding-bottom:2px}.pat:first-child{padding-top:2px}
+.pat .pi{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--cg);color:var(--c)}
+.pat .pi svg{width:16px;height:16px;stroke-width:2.3}
+.pat-vacio{font-size:15px;color:var(--txt2);line-height:1.45}
+
+/* ---------- Modo oscuro (sigue el ajuste del iPhone) ---------- */
+@media (prefers-color-scheme:dark){
+  :root{--bg:#000;--card:#1C1C1E;--card2:#2C2C2E;--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.18);--fill3:rgba(118,118,128,.34);
+    --txt:#fff;--txt2:rgba(235,235,245,.6);--txt3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.65);--txtsec:rgba(235,235,245,.78);
+    --press:#2C2C2E;--ring:#5A5A5E;--glass:rgba(30,30,32,.78);--glass2:rgba(44,44,46,.94);--bgS:#000;
+    --blue:#0A84FF;--green:#30D158;--red:#FF453A;--orange:#FF9F0A;--yellow:#FFD60A;--purple:#BF5AF2;--indigo:#5E5CE6;--pink:#FF375F;--teal:#40C8E0;
+    --c:#0A84FF;--cg:rgba(10,132,255,.2);color-scheme:dark}
+  .c-gold,.c-blue{--c:#0A84FF;--cg:rgba(10,132,255,.2)}
+  .c-mente,.c-indigo{--c:#5E5CE6;--cg:rgba(94,92,230,.24)}
+  .c-emo{--c:#BF5AF2;--cg:rgba(191,90,242,.22)}
+  .c-rec{--c:#30D158;--cg:rgba(48,209,88,.2)}
+  .c-ent{--c:#FF453A;--cg:rgba(255,69,58,.2)}
+  .c-orange{--c:#FF9F0A;--cg:rgba(255,159,10,.2)}
+  .c-teal{--c:#40C8E0;--cg:rgba(64,200,224,.2)}
+  .c-pink{--c:#FF375F;--cg:rgba(255,55,95,.2)}
+  .c-gray{--c:#98989D;--cg:rgba(152,152,157,.22)}
+  .tabbar{border-color:rgba(255,255,255,.08);box-shadow:0 8px 30px rgba(0,0,0,.55)}
+  .zona{color:var(--zc)}
+  .avatar{box-shadow:0 0 0 .5px rgba(255,255,255,.18)}
+  #splash img,.login-ic{box-shadow:0 0 0 .5px rgba(255,255,255,.12)}
+  .press{background:#E0352B}
+  .warn{background:rgba(255,69,58,.16)}
+  .breath{color:#8E8CF5}
+  input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.4)}
+}
 </style>
 </head>
 <body>
@@ -536,6 +605,9 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <symbol id="i-target" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="6"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
   <symbol id="i-steps" viewBox="0 0 24 24"><path d="M8 3c1.7 0 2.5 2 2.5 4.5S9.7 12 8 12s-2.5-1.5-2.5-4.5S6.3 3 8 3zM6 14.5h4V17a2 2 0 0 1-4 0zM16 7c1.7 0 2.5 2 2.5 4.5S17.7 16 16 16s-2.5-1.5-2.5-4.5S14.3 7 16 7zM14 18.5h4V21a2 2 0 0 1-4 0z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2.5l3 3-3 3"/><path d="M4 11V9.5a4 4 0 0 1 4-4h12"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 13v1.5a4 4 0 0 1-4 4H4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
   <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></symbol>
 </svg>
 
@@ -544,7 +616,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 
 <!-- ===================== SPLASH ===================== -->
 <div id="splash">
-  <img src="icons/icon-512.png?v=25" alt="">
+  <img src="icons/icon-512.png?v=27" alt="">
   <h1>Mentalidad 7</h1>
   <small>Disciplina · Conciencia · Decisión</small>
 </div>
@@ -552,10 +624,10 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 <!-- ===================== ACCESO (solo la primera vez) ===================== -->
 <div id="login" class="ovl">
   <div class="ovl-in center">
-    <img src="icons/icon-512.png?v=25" alt="" class="login-ic">
+    <img src="icons/icon-512.png?v=27" alt="" class="login-ic">
     <h1 class="large">Mentalidad 7</h1>
     <p class="mut" id="lkPinMsg">Ingresa tu clave privada. Solo se pide una vez.</p>
-    <input id="pin" class="field center" type="password" placeholder="Clave" autocomplete="current-password" style="background:#fff">
+    <input id="pin" class="field center" type="password" placeholder="Clave" autocomplete="current-password" style="background:var(--card)">
     <button class="btn pri block" onclick="login()">Entrar</button>
   </div>
 </div>
@@ -570,13 +642,13 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
     <p class="mut" style="margin-top:6px">Escribe tu meta completa <b id="pReq" style="color:var(--txt)">5</b> veces, sin copiar ni pegar.</p>
     <div id="pDef" class="hide">
       <div class="eyebrow mt">Primero define tu meta del año</div>
-      <textarea id="pDefTxt" class="mt8" style="background:#fff" placeholder="Ej: Facturo S/ 30,000 al mes con mi agencia antes de diciembre de 2027"></textarea>
+      <textarea id="pDefTxt" class="mt8" style="background:var(--card)" placeholder="Ej: Facturo S/ 30,000 al mes con mi agencia antes de diciembre de 2027"></textarea>
       <button class="btn ac block mt" onclick="primDefinir()">Guardar meta</button>
     </div>
     <div id="pWork">
       <div class="prim-meta" id="pMeta"></div>
       <div class="prim-count"><div class="prim-ring"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="50"/><circle class="prg" id="pRing" cx="60" cy="60" r="50"/></svg><b id="pCount">0/5</b></div></div>
-      <textarea id="pIn" style="background:#fff" placeholder="Escribe tu meta aquí…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false"></textarea>
+      <textarea id="pIn" style="background:var(--card)" placeholder="Escribe tu meta aquí…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false"></textarea>
       <button class="btn ac block mt" onclick="primRep()">Listo, otra vez</button>
       <button id="pFin" class="btn block mt8 hide" onclick="primFin()">Terminar priming</button>
       <div class="prim-list" id="pList"></div>
@@ -588,7 +660,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 <section class="screen" data-r="home">
   <div class="home-head rv">
     <div><div class="eyebrow" id="hFecha"></div><h1 class="large" id="hSaludo">Hola</h1></div>
-    <button class="avatar" onclick="go('ajustes')" aria-label="Ajustes"><img src="icons/icon-180.png?v=25" alt=""></button>
+    <button class="avatar" onclick="go('ajustes')" aria-label="Ajustes"><img src="icons/icon-180.png?v=27" alt=""></button>
   </div>
 
   <a class="meta-home rv" onclick="abrirPriming(true)">
@@ -611,11 +683,11 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 <section class="screen c-mente" data-r="mentalidad">
   <div class="topbar"></div>
   <div class="page-head rv"><h1 class="large">Mentalidad</h1></div>
-  <a class="act rv" style="--c:#FF9500;--cg:rgba(255,149,0,.12)" onclick="go('pomodoro')"><div class="act-ic"><svg><use href="#i-timer"/></svg></div>
+  <a class="act rv c-orange" onclick="go('pomodoro')"><div class="act-ic"><svg><use href="#i-timer"/></svg></div>
     <div class="act-tx"><b>Pomodoro</b><small>45 min de foco · 15 de movilidad</small><span id="tPomo"></span></div><svg class="chev"><use href="#i-chev"/></svg></a>
-  <a class="act rv" style="--c:#30B0C7;--cg:rgba(48,176,199,.12)" onclick="go('meditacion')"><div class="act-ic"><svg><use href="#i-wind"/></svg></div>
+  <a class="act rv c-teal" onclick="go('meditacion')"><div class="act-ic"><svg><use href="#i-wind"/></svg></div>
     <div class="act-tx"><b>Meditación</b><small>Respiración guiada o silencio</small><span id="tMed"></span></div><svg class="chev"><use href="#i-chev"/></svg></a>
-  <a class="act rv" style="--c:#AF52DE;--cg:rgba(175,82,222,.12)" onclick="go('visualizacion')"><div class="act-ic"><svg><use href="#i-eye"/></svg></div>
+  <a class="act rv c-emo" onclick="go('visualizacion')"><div class="act-ic"><svg><use href="#i-eye"/></svg></div>
     <div class="act-tx"><b>Visualización</b><small>2 minutos narrados</small><span id="tVis"></span></div><svg class="chev"><use href="#i-chev"/></svg></a>
 </section>
 
@@ -645,7 +717,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <button class="link-btn rv" id="btnHechas" onclick="toggleHechas()">Mostrar completadas</button>
   <div class="rem-group hide" id="remDone"></div>
   <button class="link-btn danger hide" id="btnBorrarHechas" onclick="borrarHechas()">Borrar completadas</button>
-  <p class="hint center">Toca el círculo para completar · toca el texto para editar · desliza a la izquierda para borrar</p>
+  <p class="hint center">Toca el círculo para completar · ⓘ para fecha, hora y repetición · desliza a la izquierda para borrar</p>
 </section>
 
 <!-- Pomodoro -->
@@ -758,6 +830,8 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <div class="page-head rv"><h1 class="large">Mi registro</h1></div>
   <div class="list-h rv">Revisión semanal · últimos 7 días</div>
   <div class="card rv"><div class="wk" id="wk"></div><div class="tip" id="wkTip"></div></div>
+  <div class="list-h rv">Tus patrones · últimos 30 días</div>
+  <div class="card rv" id="patrones"></div>
   <div class="list-h rv">Medallas de constancia</div>
   <div class="card rv">
     <div class="stats3"><div><b id="mRacha">0</b><small>Racha actual</small></div><div><b id="mRecord">0</b><small>Récord</small></div><div><b id="mNext">3</b><small>Próxima medalla</small></div></div>
@@ -823,6 +897,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
     <button class="btn sm" onclick="probarVoz()">Probar</button></div></div>
   <div class="card rv"><div class="set-h c-blue"><div class="ic"><svg><use href="#i-sync"/></svg></div><b>Sincronización</b></div>
     <p class="hint" id="syncInfo">Todo sincronizado</p>
+    <p class="hint">Copia de seguridad de tu Google Sheet en Drive cada domingo.</p>
     <div class="row"><button class="btn sm" onclick="sincronizarTodo()">Sincronizar ahora</button></div></div>
   <div class="card rv"><div class="set-h c-rec"><div class="ic"><svg><use href="#i-watch"/></svg></div><b>Apple Watch</b></div>
     <p class="hint" id="ajReloj">Tus datos llegan con el atajo M7 Salud.</p>
@@ -830,7 +905,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <div class="card rv"><div class="set-h c-gray"><div class="ic"><svg><use href="#i-key"/></svg></div><b>Clave de acceso</b></div>
     <p class="hint">Solo si cambiaste la CLAVE en Apps Script.</p>
     <div class="row"><button class="btn sm" onclick="logout()">Cambiar clave</button></div></div>
-  <p class="foot">Mentalidad 7 · Versión 26</p>
+  <p class="foot">Mentalidad 7 · Versión 27</p>
 </section>
 
 <!-- ===================== BARRA INFERIOR ===================== -->
@@ -841,6 +916,21 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <a data-tab="recuperacion" onclick="go('recuperacion')"><svg><use href="#i-rec"/></svg><span>Recupera</span></a>
   <a data-tab="entrenamiento" onclick="go('entrenamiento')"><svg><use href="#i-ent"/></svg><span>Entreno</span></a>
 </nav>
+
+<!-- Hoja: detalles de una tarea -->
+<div class="sheet" id="sheetTar">
+  <div class="sheet-grab"></div>
+  <div class="sheet-h"><button class="link-btn" onclick="cerrarHoja()">Cancelar</button><b>Detalles</b><button class="link-btn fuerte" onclick="guardarTar()">Listo</button></div>
+  <input class="tar-txt" id="tdTxt" placeholder="Tarea" enterkeyhint="done" autocomplete="off">
+  <div class="grp">
+    <label class="grow"><span class="gic" style="--c:var(--red)"><svg><use href="#i-cal"/></svg></span><span>Fecha</span><input type="date" id="tdFecha"></label>
+    <label class="grow"><span class="gic" style="--c:var(--blue)"><svg><use href="#i-timer"/></svg></span><span>Hora</span><input type="time" id="tdHora"></label>
+    <label class="grow"><span class="gic" style="--c:#8E8E93"><svg><use href="#i-repeat"/></svg></span><span>Repetir</span>
+      <select id="tdRep"><option value="">Nunca</option><option value="diaria">Cada día</option><option value="laborables">Días laborables</option><option value="semanal">Cada semana</option><option value="mensual">Cada mes</option></select></label>
+  </div>
+  <p class="hint" id="tdHint">Con fecha y hora te llega una notificación. Las que se repiten guardan tu racha.</p>
+  <button class="btn block borrar" onclick="tarBorrarDetalle()">Eliminar tarea</button>
+</div>
 
 <!-- Hoja: registrar salud a mano -->
 <div class="sheet-bg" id="sheetBg" onclick="cerrarHoja()"></div>
@@ -868,7 +958,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 const API_URL='https://script.google.com/macros/s/AKfycbzYOdh9rDbDg7uR2P_hMzrQnfEPk9h9K4KjwbfmoE22TbJlwL42tonw8b2EY2Cp1lRS0g/exec';
 /* ===== OneSignal: App ID (público). La REST API Key va SOLO en Code.gs ===== */
 const ONESIGNAL_APP_ID='377e1c1e-32d9-45a9-9b90-63451cf29835';
-const VERSION=24, ATAJO='M7 Salud';
+const VERSION=27, APP_V=27, ATAJO='M7 Salud';
 
 /* ============================ UTILIDADES ============================ */
 const $=id=>document.getElementById(id);
@@ -918,7 +1008,7 @@ async function api(action,extra={},timeout=25000){
   catch(e){const err=new Error('Sin conexión');err.red=true;throw err}
   finally{clearTimeout(tm)}
   try{j=await r.json()}catch(e){const err=new Error('El servidor no respondió bien');err.red=true;throw err}
-  if(!j.ok){if(j.error==='Clave incorrecta')pedirClave(true);const err=new Error(j.error||'Error');err.srv=true;throw err}
+  if(!j.ok){if(j.error==='Clave incorrecta')pedirClave(true);const err=new Error(j.error||'Error');err.srv=true;err.bloq=!!j.bloqueado;if(err.bloq)avisoBloqueo(err.message);throw err}
   return j.data;
 }
 let COLA=jget('m7_cola',[]),colaP=null;
@@ -931,7 +1021,7 @@ function vaciarCola(){
       const it=COLA[0];
       try{await api(it.action,it.extra);COLA.shift()}
       catch(e){
-        if(e.red||e.message==='Clave incorrecta')break;
+        if(e.red||e.bloq||e.message==='Clave incorrecta')break;
         if(/Acción inválida|Tipo inválido|Operación inválida/.test(e.message))avisoBackend();
         console.warn('Descartado',it,e.message);COLA.shift();
       }
@@ -940,8 +1030,17 @@ function vaciarCola(){
   })().finally(()=>{colaP=null;renderSync()});
   return colaP;
 }
-let avisado=false;
-function avisoBackend(){if(avisado)return;avisado=true;toast('Actualiza Code.gs en Apps Script (versión 24)')}
+let avisado=false,bloqAvisado=0;
+function avisoBloqueo(m){if(Date.now()-bloqAvisado<60e3)return;bloqAvisado=Date.now();toast(m)}
+/* ---- Errores de la app: se anotan en la hoja Errores (máximo 3 por sesión) ---- */
+let errEnviados=0;const errVistos={};
+function reportarError(msg,det){
+  try{if(!TOKEN||errEnviados>=3||!navigator.onLine)return;const k=String(msg||'').slice(0,160);if(!k||errVistos[k])return;errVistos[k]=1;errEnviados++;
+    api('error',{msg:k,det:String(det||'').slice(0,700)+' · v'+APP_V+' · '+RUTA+' · '+navigator.userAgent.replace(/^.*?\(/,'(').slice(0,60)}).catch(()=>{})}catch(e){}
+}
+addEventListener('error',e=>reportarError(e.message,(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno+' '+(e.error&&e.error.stack||'')));
+addEventListener('unhandledrejection',e=>{const r=e.reason||{};if(r.red||r.srv)return;reportarError(r.message||String(r),r.stack)});
+function avisoBackend(){if(avisado)return;avisado=true;toast('Actualiza Code.gs en Apps Script (versión 27)')}
 window.addEventListener('online',()=>cargar(true));
 
 /* ============================ ESTADO ============================ */
@@ -1053,9 +1152,9 @@ function aplicar(d){
   if(d.salud)S.salud=d.salud;
 }
 function renderTodo(){
-  try{renderHome(false)}catch(e){console.error(e)}
+  try{renderHome(false)}catch(e){console.error(e);reportarError(e.message,e.stack)}
   const r={mentalidad:renderMente,emociones:renderEmo,tareas:renderTareas,registro:renderRegistro,recuperacion:()=>renderRec(false),entrenamiento:renderEnt,priming:renderPriming,ajustes:renderAjustes}[RUTA];
-  if(r)try{r()}catch(e){console.error(e)}
+  if(r)try{r()}catch(e){console.error(e);reportarError(e.message,e.stack)}
 }
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)return;
@@ -1071,7 +1170,7 @@ function pedirClave(cambio){
 async function login(){
   const v=$('pin').value.trim();if(!v)return;TOKEN=v;
   try{await api('ping');store.set('m7_token',TOKEN);$('pin').value='';$('login').classList.remove('on');primeraCarga=true;cargar()}
-  catch(e){TOKEN='';toast(e.srv?'Clave incorrecta':'Sin conexión con tu Google Sheet')}
+  catch(e){TOKEN='';if(!e.bloq)toast(e.srv?'Clave incorrecta':'Sin conexión con tu Google Sheet')}
 }
 function logout(){if(confirm('¿Cambiar la clave de acceso?')){store.del('m7_token');TOKEN='';$('lkPinMsg').textContent='Ingresa tu clave privada.';pedirClave()}}
 
@@ -1128,10 +1227,10 @@ function renderSaludHome(anim){
   anillo($('hkR'),h.score||0,anim);anillo($('hkS'),sueP||0,anim);anillo($('hkP'),ult.pasos!=null?ult.pasos/META*100:0,anim);
 }
 function renderTareasHome(){
-  const pend=TAREAS.filter(t=>!t.hecho),MAX=6;
+  const g=gruposTareas(),pend=g.hoyV.concat(g.sin),MAX=6;
   $('homeTar').innerHTML=pend.length?pend.slice(0,MAX).map(remHTML).join('')+(pend.length>MAX?`<a class="rem-more" onclick="go('tareas')">${pend.length-MAX} más…</a>`:'')
-    :'<div class="rem-empty">Sin pendientes. Escribe tu próxima tarea abajo.</div>';
-  const hechas=TAREAS.filter(t=>t.hecho&&t.completada&&dkey(t.completada)===hoy()).length;
+    :`<div class="rem-empty">${g.prox.length?'Nada para hoy. '+g.prox.length+' próxima'+(g.prox.length>1?'s':'')+' en tu lista.':'Sin pendientes. Escribe tu próxima tarea abajo.'}</div>`;
+  const hechas=TAREAS.filter(t=>t.completada&&dkey(t.completada)===hoy()).length;
   $('hTarLink').textContent=hechas?`${hechas} hecha${hechas>1?'s':''} hoy · Ver todas`:'Ver todas';
 }
 
@@ -1195,18 +1294,55 @@ function primFin(){
 
 /* ---------- TAREAS (estilo Recordatorios) ---------- */
 let verHechas=false;
+const REPETIR={diaria:'Cada día',laborables:'Días laborables',semanal:'Cada semana',mensual:'Cada mes'};
+const sumarDias=(k,n)=>{const p=k.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10)};
+const diaSem=k=>{const p=k.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()};
+/** Igual que siguienteFecha_ en Code.gs */
+function sigFecha(fecha,rep,h){
+  const base=fecha&&fecha>h?fecha:h;
+  if(rep==='diaria')return sumarDias(base,1);
+  if(rep==='laborables'){let k=sumarDias(base,1);while(diaSem(k)===0||diaSem(k)===6)k=sumarDias(k,1);return k}
+  if(rep==='semanal'){let k=fecha||h;do{k=sumarDias(k,7)}while(k<=h);return k}
+  if(rep==='mensual'){let k=fecha||h;do{const p=k.split('-').map(Number);k=new Date(Date.UTC(p[0],p[1],Math.min(p[2],28))).toISOString().slice(0,10)}while(k<=h);return k}
+  return fecha;
+}
+function fechaCorta(k){
+  const h=hoy();if(!k)return'';
+  if(k===h)return'Hoy';if(k===sumarDias(h,1))return'Mañana';if(k===sumarDias(h,-1))return'Ayer';
+  const d=new Date(k+'T12:00:00'),dif=(d-new Date(h+'T12:00:00'))/864e5;
+  return dif>0&&dif<7?d.toLocaleDateString('es-PE',{weekday:'long'}).replace(/^./,c=>c.toUpperCase()):d.toLocaleDateString('es-PE',{day:'numeric',month:'short'});
+}
+const horaCorta=hh=>{if(!hh)return'';const[a,b]=hh.split(':').map(Number);return new Date(2000,0,1,a,b).toLocaleTimeString('es-PE',{hour:'numeric',minute:'2-digit'})};
+function vencida(t){if(t.hecho||!t.fecha)return false;const h=hoy();if(t.fecha<h)return true;if(t.fecha>h||!t.hora)return false;const n=new Date();return t.hora<String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')}
 function remHTML(t){
+  const meta=[];
+  if(t.fecha||t.hora)meta.push(`<span class="${vencida(t)?'venc':''}">${esc([fechaCorta(t.fecha),horaCorta(t.hora)].filter(Boolean).join(', '))}</span>`);
+  if(t.rep)meta.push(`<span><svg><use href="#i-repeat"/></svg>${REPETIR[t.rep]||''}</span>`);
+  if(t.racha>1)meta.push(`<span class="rach">🔥 ${t.racha}</span>`);
   return `<div class="rem${t.hecho?' done':''}" data-id="${esc(t.id)}"><button class="rem-del" onclick="tarBorrar('${esc(t.id)}')">Eliminar</button>
   <div class="rem-in"><button class="rem-c" aria-label="Completar" onclick="tarToggle('${esc(t.id)}')"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></button>
-  <div class="rem-t" onclick="tarEditar('${esc(t.id)}',this)">${esc(t.texto)}</div></div></div>`;
+  <div class="rem-b"><div class="rem-t" onclick="tarEditar('${esc(t.id)}',this)">${esc(t.texto)}</div>${meta.length?`<div class="rem-m">${meta.join('')}</div>`:''}</div>
+  <button class="rem-i" aria-label="Detalles" onclick="tarDetalle('${esc(t.id)}')"><svg><use href="#i-info"/></svg></button></div></div>`;
+}
+const claveOrden=t=>(t.fecha||'')+' '+(t.hora||'99:99');
+/** Pendientes en 3 grupos: hoy y atrasadas · sin fecha · próximas */
+function gruposTareas(){
+  const h=hoy(),pend=TAREAS.filter(t=>!t.hecho);
+  const hoyV=pend.filter(t=>t.fecha&&t.fecha<=h).sort((a,b)=>claveOrden(a)<claveOrden(b)?-1:1);
+  const sin=pend.filter(t=>!t.fecha);
+  const prox=pend.filter(t=>t.fecha&&t.fecha>h).sort((a,b)=>claveOrden(a)<claveOrden(b)?-1:1);
+  return{hoyV,sin,prox,pend};
 }
 function renderTareas(){
-  const h=hoy(),pend=TAREAS.filter(t=>!t.hecho),hechas=TAREAS.filter(t=>t.hecho).sort((a,b)=>(b.completada||0)-(a.completada||0));
-  const hechasHoy=hechas.filter(t=>t.completada&&dkey(t.completada)===h).length;
+  const h=hoy(),g=gruposTareas(),hechas=TAREAS.filter(t=>t.hecho).sort((a,b)=>(b.completada||0)-(a.completada||0));
+  const hechasHoy=TAREAS.filter(t=>t.completada&&dkey(t.completada)===h).length;
   $('tarFecha').textContent=new Date().toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'});
-  $('tarResumen').textContent=`${pend.length} pendiente${pend.length===1?'':'s'} · ${hechasHoy} completada${hechasHoy===1?'':'s'} hoy`;
-  $('tarBar').style.width=((pend.length+hechasHoy)?hechasHoy/(pend.length+hechasHoy)*100:0)+'%';
-  $('remList').innerHTML=pend.length?pend.map(remHTML).join(''):'<div class="rem-empty">Sin pendientes. Escribe tu próxima tarea abajo.</div>';
+  $('tarResumen').textContent=`${g.pend.length} pendiente${g.pend.length===1?'':'s'} · ${hechasHoy} completada${hechasHoy===1?'':'s'} hoy`;
+  const base=g.hoyV.length+g.sin.length+hechasHoy;$('tarBar').style.width=(base?hechasHoy/base*100:0)+'%';
+  const sec=(t,a)=>a.length?`<div class="rem-sec">${t}</div><div class="rem-group">${a.map(remHTML).join('')}</div>`:'';
+  $('remList').className='';
+  $('remList').innerHTML=g.pend.length?(g.hoyV.length&&(g.sin.length||g.prox.length)?sec('Hoy',g.hoyV)+sec('Sin fecha',g.sin):`<div class="rem-group">${g.hoyV.concat(g.sin).map(remHTML).join('')}</div>`)+sec('Próximas',g.prox)
+    :'<div class="rem-group"><div class="rem-empty">Sin pendientes. Escribe tu próxima tarea abajo.</div></div>';
   $('remDone').innerHTML=hechas.map(remHTML).join('');
   $('btnHechas').classList.toggle('hide',!hechas.length);
   $('btnHechas').textContent=(verHechas?'Ocultar':'Mostrar')+` completadas (${hechas.length})`;
@@ -1224,12 +1360,20 @@ function tarAgregar(inputId){
 const remEls=id=>$$(`.rem[data-id="${CSS.escape(id)}"]`);
 function tarToggle(id){
   const t=TAREAS.find(x=>x.id===id);if(!t)return;
+  if(t.rep&&!t.hecho){
+    const h=hoy();t.racha=(t.fecha&&t.fecha<h)?1:(t.racha||0)+1;t.completada=Date.now();t.fecha=sigFecha(t.fecha,t.rep,h);guardarTareas();
+    encolar('tarea',{op:'set',id,hecho:true});
+    remEls(id).forEach(el=>el.classList.add('done'));
+    setTimeout(()=>{remEls(id).forEach(e2=>e2.classList.add('gone'));setTimeout(renderListas,420)},650);
+    toast((t.racha>1?`🔥 Racha de ${t.racha}`:'✓ Hecha')+' · próxima: '+fechaCorta(t.fecha).toLowerCase());
+    return;
+  }
   t.hecho=!t.hecho;t.completada=t.hecho?Date.now():0;guardarTareas();
   encolar('tarea',{op:'set',id,hecho:t.hecho});
   remEls(id).forEach(el=>el.classList.toggle('done',t.hecho));
   if(t.hecho){
     const quedan=TAREAS.filter(x=>!x.hecho).length;
-    setTimeout(()=>{remEls(id).forEach(e2=>{const pid=e2.parentElement.id;if(pid==='remList'||pid==='homeTar')e2.classList.add('gone')});setTimeout(renderListas,420)},650);
+    setTimeout(()=>{remEls(id).forEach(e2=>{if(!e2.closest('#remDone'))e2.classList.add('gone')});setTimeout(renderListas,420)},650);
     if(!quedan){setTimeout(()=>{celebrar();toast('¡Todo hecho! Disciplina pura 🏆')},500)}
   }else setTimeout(renderListas,250);
 }
@@ -1245,6 +1389,23 @@ function tarEditar(id,el){
     el.textContent=t.texto;remEls(id).forEach(x=>{const tt=x.querySelector('.rem-t');if(tt&&!tt.querySelector('input'))tt.textContent=t.texto})};
   inp.onblur=fin;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();inp.blur()}};
 }
+let tarAbierta=null;
+function tarDetalle(id){
+  const t=TAREAS.find(x=>x.id===id);if(!t)return;tarAbierta=id;
+  $('tdTxt').value=t.texto;$('tdFecha').value=t.fecha||'';$('tdHora').value=t.hora||'';$('tdRep').value=t.rep||'';
+  $('sheetBg').classList.add('on');$('sheetTar').classList.add('on');
+}
+function guardarTar(){
+  const t=TAREAS.find(x=>x.id===tarAbierta);if(!t){cerrarHoja();return}
+  const texto=$('tdTxt').value.trim()||t.texto;let fecha=$('tdFecha').value||'',hora=$('tdHora').value||'',rep=$('tdRep').value||'';
+  if((hora||rep)&&!fecha)fecha=hoy();
+  const antes=JSON.stringify([t.texto,t.fecha||'',t.hora||'',t.rep||'']);
+  Object.assign(t,{texto,fecha,hora,rep});if(!rep)t.racha=0;
+  if(antes!==JSON.stringify([texto,fecha,hora,rep])){guardarTareas();encolar('tarea',{op:'edit',id:t.id,texto,fecha,hora,rep})}
+  cerrarHoja();renderListas();
+  if(hora&&fecha){const cuando=new Date(fecha+'T'+hora+':00').getTime();if(cuando>Date.now())toast('⏰ Te aviso '+fechaCorta(fecha).toLowerCase()+' a las '+horaCorta(hora))}
+}
+function tarBorrarDetalle(){const id=tarAbierta;cerrarHoja();if(id)setTimeout(()=>tarBorrar(id),250)}
 function tarBorrar(id){
   remEls(id).forEach(el=>el.classList.add('gone'));
   TAREAS=TAREAS.filter(x=>x.id!==id);guardarTareas();encolar('tarea',{op:'del',id});
@@ -1653,7 +1814,36 @@ function guardarCierre(){
 }
 
 /* ---------- Registro ---------- */
+/** Igual que calcularPatrones_ en Code.gs: cruza check-ins con sueño y recuperación (30 días) */
+function patrones(){
+  const sal={};((S.salud&&S.salud.dias)||[]).forEach(d=>sal[d.dia]=d);
+  const desde=dkey(new Date(Date.now()-30*864e5));
+  const R=S.entries.map(e=>({dia:dkey(e.fecha),emo:String(e.emocion||''),int:+e.int||0,ene:+e.ene||0,done:e.done})).filter(r=>r.dia>=desde&&sal[r.dia]).map(r=>Object.assign(r,{s:sal[r.dia]}));
+  const out=[],prom=a=>a.reduce((x,y)=>x+y,0)/a.length,f1=x=>(Math.round(x*10)/10).toString().replace('.',','),pct=a=>Math.round(a.filter(Boolean).length/a.length*100);
+  const poco=R.filter(r=>r.s.sueno!=null&&r.s.sueno<7),bien=R.filter(r=>r.s.sueno!=null&&r.s.sueno>=7);
+  if(poco.length>=3&&bien.length>=3){
+    const a=prom(poco.map(r=>r.int)),c=prom(bien.map(r=>r.int));
+    if(a-c>=.8)out.push(['i-moon','c-indigo',`Con menos de 7 h de sueño tu intensidad emocional sube de <b>${f1(c)}</b> a <b>${f1(a)}</b> (de 10). Dormir bien te da calma.`]);
+    const da=poco.filter(r=>r.done),dc=bien.filter(r=>r.done);
+    if(da.length>=3&&dc.length>=3){const x=pct(da.map(r=>r.done==='SÍ')),y=pct(dc.map(r=>r.done==='SÍ'));if(y-x>=20)out.push(['i-target','c-rec',`Cumples tu decisión el <b>${y} %</b> de los días que duermes 7 h o más, y el <b>${x} %</b> cuando duermes menos.`])}
+  }
+  const alta=R.filter(r=>r.s.score!=null&&r.s.score>=67),baja=R.filter(r=>r.s.score!=null&&r.s.score<50);
+  if(alta.length>=3&&baja.length>=3){
+    const a=prom(alta.map(r=>r.ene)),c=prom(baja.map(r=>r.ene));
+    if(a-c>=.8)out.push(['i-bolt','c-orange',`Tu energía es <b>${f1(a)}/10</b> los días de recuperación alta y <b>${f1(c)}/10</b> cuando es baja.`]);
+    const dif=r=>r.emo.split(',').some(x=>NEG.includes(x.trim()));
+    const x=pct(baja.map(dif)),y=pct(alta.map(dif));
+    if(x-y>=20)out.push(['i-emo','c-emo',`Registras emociones difíciles el <b>${x} %</b> de los días con recuperación baja, frente al <b>${y} %</b> con recuperación alta.`]);
+  }
+  return{lista:out,n:R.length};
+}
+function renderPatrones(){
+  const p=patrones();
+  $('patrones').innerHTML=p.lista.length?p.lista.map(x=>`<div class="pat ${x[1]}"><div class="pi"><svg><use href="#${x[0]}"/></svg></div><div>${x[2]}</div></div>`).join('')
+    :`<p class="pat-vacio">${p.n<6?`Necesito al menos 6 check-ins en días con datos de salud para encontrar patrones (llevas ${p.n}). Cada registro suma.`:'Aún no veo un patrón claro entre tus emociones, tu sueño y tu recuperación. Sigue registrando.'}</p>`;
+}
 function renderRegistro(){
+  try{renderPatrones()}catch(e){reportarError(e.message,e.stack)}
   const r=racha(),best=Math.max(S.record||0,r),next=MEDALLAS.find(m=>m[0]>best);
   $('mRacha').textContent=r;$('mRecord').textContent=best;$('mNext').textContent=next?next[0]:'🏆';
   $('medals').innerHTML=MEDALLAS.map(m=>`<div class="chip ${best>=m[0]?'on':'off'}">${best>=m[0]?'🏅 ':''}${m[1]} · ${m[0]}</div>`).join('');
@@ -1686,7 +1876,7 @@ function chart(d){
    <path class="draw" style="--len:2200" d="${ruta('int')}" fill="none" stroke="#AF52DE" stroke-width="3"/></svg>`;
 }
 function renderSemana(){
-  const lim=Date.now()-7*864e5,w=S.entries.filter(e=>new Date(e.fecha)>=lim);
+  const desde=dkey(new Date(Date.now()-6*864e5)),w=S.entries.filter(e=>dkey(e.fecha)>=desde);
   const cnt={};w.forEach(e=>String(e.emocion||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>cnt[x]=(cnt[x]||0)+1));
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
   const altos=new Set(w.filter(e=>e.int>=7).map(e=>dkey(e.fecha))).size;
@@ -1742,7 +1932,7 @@ function renderRec(anim){
     const p=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
     return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:10px"><defs><linearGradient id="gH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34C759" stop-opacity=".25"/><stop offset="1" stop-color="#34C759" stop-opacity="0"/></linearGradient></defs>
       <path d="${p} L${pts[pts.length-1][0]},${H} L8,${H} Z" fill="url(#gH)"/><path class="draw" style="--len:900" d="${p}" fill="none" stroke="#34C759" stroke-width="2.5"/>
-      <circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="4" fill="#34C759" stroke="#fff" stroke-width="2"/></svg>`})():'';
+      <circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="4" fill="#34C759" style="stroke:var(--card)" stroke-width="2"/></svg>`})():'';
   $('recBody').innerHTML=`
   <div class="card rec-hero rv" style="--zc:${z.c};--zg:${z.g};--zt:${z.t}">
     <div class="rec-ring"><svg viewBox="0 0 210 210"><circle class="trk" cx="105" cy="105" r="92"/><circle class="prg" id="recRing" cx="105" cy="105" r="92" stroke="${z.c}"/></svg>
@@ -1774,7 +1964,7 @@ async function sincronizarSalud(){
   if(RUTA==='recuperacion')renderRec(true);
 }
 function abrirHoja(){$('sheetBg').classList.add('on');$('sheetSalud').classList.add('on')}
-function cerrarHoja(){$('sheetBg').classList.remove('on');$('sheetSalud').classList.remove('on')}
+function cerrarHoja(){$('sheetBg').classList.remove('on');$$('.sheet.on').forEach(x=>x.classList.remove('on'));if(document.activeElement)document.activeElement.blur()}
 async function guardarSaludManual(){
   const v=id=>$(id).value.trim();
   const datos={hrv:v('msHrv'),rhr:v('msRhr'),sueno:v('msSue'),pasos:v('msPas'),energia:v('msEne'),ejercicio:v('msEje'),origen:'Manual'};
@@ -1787,10 +1977,11 @@ function renderGuia(){
   const paso=(n,t,html)=>`<div class="guide-step rv"><div class="n">${n}</div><div><b>${t}</b>${html}</div></div>`;
   $('guia').innerHTML=
    paso(1,'Instala el atajo',`<p>Abre en tu iPhone el archivo <b>M7 Salud.shortcut</b> (firmado en tu Mac) y toca <b>Añadir atajo</b>. Cuando pida la clave, pégala:</p>${TOKEN?`<div class="copy-box"><code>••••••••</code><button class="btn sm" onclick="copiar(TOKEN)">Copiar clave</button></div>`:''}`)+
-   paso(2,'Da los permisos',`<p>Ejecútalo una vez desde Atajos y toca <b>Permitir siempre</b>. En Ajustes › Apps › Atajos › Avanzado activa <b>Permitir compartir grandes cantidades de datos</b>.</p>`)+
-   paso(3,'Hazlo automático',`<p>Atajos › Automatización › + › Hora del día › Diario › Ejecutar inmediatamente › acción Ejecutar atajo › <b>${ATAJO}</b>.</p>
+   paso(2,'Carga tu historial (una vez)',`<p>Instala también <b>M7 Historial.shortcut</b> y ejecútalo una sola vez desde Atajos. Envía tus últimos 30 días de VFC, pulso y sueño para que tu recuperación tenga línea base desde hoy.</p>`)+
+   paso(3,'Da los permisos',`<p>Ejecútalo una vez desde Atajos y toca <b>Permitir siempre</b>. En Ajustes › Apps › Atajos › Avanzado activa <b>Permitir compartir grandes cantidades de datos</b>.</p>`)+
+   paso(4,'Hazlo automático',`<p>Atajos › Automatización › + › Hora del día › Diario › Ejecutar inmediatamente › acción Ejecutar atajo › <b>${ATAJO}</b>.</p>
      <p style="margin-top:6px">Crea una a las <b>8:30</b> (sueño y recuperación) y, si quieres los pasos al día, otras a las 13:00 y 19:00.</p>`)+
-   paso(4,'Listo',`<p>La app muestra los datos de hoy. El botón ↻ de Recuperación trae lo último que envió el atajo, sin salir de la app.</p>`);
+   paso(5,'Listo',`<p>La app muestra los datos de hoy. Desliza hacia abajo (o toca ↻) para traer lo último que envió el atajo, sin salir de la app.</p>`);
   $$('#guia .rv').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,10)));
 }
 
@@ -1915,13 +2106,14 @@ function init(){
   $('pIn').onpaste=e=>{e.preventDefault();toast('Escríbela, no la pegues ✍️')};
   $('pIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();primRep()}};
   $('pin').onkeydown=e=>{if(e.key==='Enter')login()};
+  $('tdTxt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();guardarTar()}};
   ['remNew','homeNew'].forEach(id=>{const rn=$(id);rn.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();tarAgregar(id)}};rn.onblur=()=>{if(rn.value.trim())tarAgregar(id)}});
   elegirVozGuia(VOZ_GUIA);
   window.addEventListener('hashchange',()=>mostrar(rutaDeHash()));
   if(!location.hash)history.replaceState(null,'',location.pathname+'#/home');
   mostrar(rutaDeHash());
   if(!TOKEN)pedirClave();else cargar();
-  setTimeout(()=>{const sp=$('splash');sp.classList.add('out');setTimeout(()=>sp.remove(),800)},1750);
+  setTimeout(()=>{const sp=$('splash');sp.classList.add('out');setTimeout(()=>sp.remove(),350)},TOKEN?380:800);
   setInterval(()=>{if(document.hidden)return;pomoTick();medTick();if(hiit.on)hiitTick();asegurarTimer()},250);
   pomoRender();medRender();hiitCfgRender();hiitTick();
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -1937,6 +2129,34 @@ function medirHueco(){
   document.documentElement.style.setProperty('--gap',g+'px');
 }
 medirHueco();addEventListener('load',medirHueco);addEventListener('orientationchange',()=>setTimeout(medirHueco,400));setTimeout(medirHueco,800);
+
+/* ============ Deslizar hacia abajo para actualizar ============ */
+(function(){
+  const ind=document.createElement('div');ind.id='ptr';ind.innerHTML='<svg><use href="#i-sync"/></svg>';document.body.appendChild(ind);
+  let sc=null,y0=0,x0=0,dy=0,activo=false,ocupado=false;
+  const UMBRAL=64;
+  document.addEventListener('touchstart',e=>{
+    if(ocupado||e.touches.length>1)return;
+    const s=e.target.closest&&e.target.closest('.screen.on');
+    if(!s||s.scrollTop>0||(e.target.closest&&e.target.closest('input,textarea,select,.tring,input[type=range]'))||document.body.classList.contains('full'))return;
+    sc=s;y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;activo=false;
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!sc)return;const t=e.touches[0];dy=t.clientY-y0;const dx=t.clientX-x0;
+    if(!activo){if(dy>10&&dy>Math.abs(dx)*1.5&&sc.scrollTop<=0){activo=true;ind.style.transition='none'}else if(Math.abs(dx)>10||dy<-6){sc=null;return}else return}
+    const d=Math.min(110,dy*.5);ind.style.opacity=Math.min(1,d/40);ind.style.transform=`translate(-50%,${d}px) rotate(${d*4}deg)`;ind.classList.toggle('listo',d>=UMBRAL);
+  },{passive:true});
+  document.addEventListener('touchend',()=>{
+    if(!sc)return;const d=Math.min(110,dy*.5),ok=activo&&d>=UMBRAL;sc=null;activo=false;ind.style.transition='';
+    if(!ok){ind.style.opacity=0;ind.style.transform='translate(-50%,0)';ind.classList.remove('listo');return}
+    ocupado=true;ind.classList.add('girando');ind.style.transform='translate(-50%,56px)';
+    refrescar().catch(()=>{}).finally(()=>{ocupado=false;ind.classList.remove('girando','listo');ind.style.opacity=0;ind.style.transform='translate(-50%,0)'});
+  },{passive:true});
+})();
+async function refrescar(){
+  if(RUTA==='recuperacion')return sincronizarSalud();
+  await cargar(true);toast(navigator.onLine?'Actualizado · '+fmtHora(Date.now()):'Sin conexión · usando tus datos guardados');
+}
 </script>
 </body>
 </html>
