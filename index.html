@@ -66,7 +66,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 
 /* ---------- Pantallas ---------- */
 .screen{position:fixed;inset:0;z-index:2;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--bg);
-  padding:calc(var(--top) + 8px) 16px calc(var(--bot) + 112px);opacity:0;visibility:hidden;pointer-events:none;
+  padding:calc(var(--top) + 8px) 16px calc(var(--bot) + 96px);opacity:0;visibility:hidden;pointer-events:none;
   transform:translate3d(36px,0,0);transition:opacity .32s var(--ease),transform .45s var(--ease),visibility 0s .45s}
 .screen.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .36s var(--ease),transform .5s var(--ease),visibility 0s}
 .screen.back{transform:translate3d(-36px,0,0)}
@@ -237,7 +237,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 @keyframes spark{to{transform:translate(var(--x),var(--y)) rotate(var(--rot));opacity:0}}
 
 /* ---------- Barra inferior (estilo iOS) ---------- */
-.tabbar{position:fixed;left:14px;right:14px;bottom:calc(var(--bot) + 10px);z-index:30;display:flex;padding:6px;border-radius:32px;max-width:520px;margin:0 auto;
+.tabbar{position:fixed;left:14px;right:14px;bottom:max(8px,calc(var(--bot) - 12px));z-index:30;display:flex;padding:6px;border-radius:32px;max-width:520px;margin:0 auto;
   background:rgba(255,255,255,.78);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);
   border:.5px solid rgba(0,0,0,.06);box-shadow:0 10px 36px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.05);transition:transform .45s var(--ease),opacity .3s}
 .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;color:#3c3c43;font-size:10px;font-weight:600;border-radius:26px;transition:color .25s,background .3s}
@@ -291,27 +291,25 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 .vis{min-height:120px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;line-height:1.3;margin:20px 0;padding:0 6px;letter-spacing:-.02em}
 
 /* ---------- Check-in por pasos ---------- */
-.wz{padding-bottom:calc(var(--bot) + 110px)}
-.wz-top{gap:12px}
-.wz-top .back{color:var(--txt2)}
+.wz-card{padding:16px 16px 14px}
+.wz-top{display:flex;align-items:center;gap:12px}
 .wz-prog{flex:1;display:flex;gap:4px}
 .wz-prog i{flex:1;height:4px;border-radius:4px;background:var(--fill3);overflow:hidden;position:relative}
 .wz-prog i.on::after{content:"";position:absolute;inset:0;background:var(--c);animation:fillX .45s var(--ease) both}
 @keyframes fillX{from{transform:translateX(-100%)}to{transform:none}}
 .wz-n{font-size:13px;color:var(--txt2);font-weight:600;min-width:36px;text-align:right}
-.wz-body{padding-top:14px}
+.wz-body{padding-top:16px;min-height:150px}
 .step{animation:stepIn .45s var(--ease) both}
 .step.izq{animation-name:stepInL}
 @keyframes stepIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes stepInL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 .step .phase{display:inline-block;font-size:12px;font-weight:700;color:var(--c);padding:5px 10px;border-radius:999px;background:var(--cg);margin-bottom:12px;text-transform:uppercase;letter-spacing:.02em}
-.step h2{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin-bottom:6px}
-.step p.h{color:var(--txt2);font-size:16px;margin-bottom:18px}
+.step h2{font-size:26px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin-bottom:6px}
+.step p.h{color:var(--txt2);font-size:15px;margin-bottom:14px}
 .big-num{font:700 64px/1 var(--rnd);color:var(--c);text-align:center;margin:10px 0 0;letter-spacing:-.03em}
 .big-num small{font-size:24px;color:var(--txt3)}
 .slide-l{display:flex;justify-content:space-between;color:var(--txt2);font-size:13px}
-.wz-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 16px calc(var(--bot) + 12px);
-  background:rgba(242,242,247,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);max-width:680px;margin:0 auto}
+.wz-nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px}
 .warn{margin-top:14px;padding:14px;border-radius:14px;background:rgba(255,59,48,.08);font-size:15px;line-height:1.4}
 .warn a{color:var(--red);font-weight:600}
 .resumen div{display:flex;gap:10px;padding:10px 0;border-bottom:.5px solid var(--sep);font-size:15px}
@@ -440,6 +438,28 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 
 @media (min-width:700px){.metrics{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---------- Tarjetas grandes de color ---------- */
+.big-card{position:relative;display:block;overflow:hidden;border-radius:24px;padding:20px;margin-bottom:14px;color:#fff;box-shadow:0 14px 30px -14px var(--cs);transition:transform .25s var(--ease)}
+.big-card:active{transform:scale(.98)}
+.big-card .bc-bg{position:absolute;right:-18px;top:-14px;width:150px;height:150px;opacity:.16;stroke-width:1.4;pointer-events:none}
+.big-card .bc-ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.big-card .bc-ic svg{width:24px;height:24px;stroke-width:2.1}
+.big-card h3{font-size:26px;font-weight:700;letter-spacing:-.024em;margin-top:16px;line-height:1.1}
+.big-card p{font-size:15px;opacity:.9;margin-top:5px;line-height:1.35;max-width:88%}
+.big-card .bc-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.big-card .bc-st{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big-card .bc-go{display:inline-flex;align-items:center;gap:2px;font-size:15px;font-weight:700;padding:8px 10px 8px 14px;border-radius:999px;background:#fff;color:var(--cs2);flex:none}
+.big-card .bc-go svg{width:17px;height:17px;stroke-width:2.6}
+.big-card::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%);transform:translateX(-70%);pointer-events:none}
+.screen.on .big-card::after{animation:sweep 1.6s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + 450ms)}
+.bc-orange{background:radial-gradient(120% 140% at 100% 0%,#FFC266 0%,transparent 55%),linear-gradient(135deg,#FF9500,#F0670A);--cs:rgba(255,149,0,.6);--cs2:#E8590C}
+.bc-teal{background:radial-gradient(120% 140% at 100% 0%,#7FE0F0 0%,transparent 55%),linear-gradient(135deg,#30B0C7,#0B7F99);--cs:rgba(48,176,199,.6);--cs2:#0B7F99}
+.bc-purple{background:radial-gradient(120% 140% at 100% 0%,#E2A6FF 0%,transparent 55%),linear-gradient(135deg,#AF52DE,#7B2FD6);--cs:rgba(175,82,222,.6);--cs2:#7B2FD6}
+.bc-red{background:radial-gradient(120% 140% at 100% 0%,#FF9A8F 0%,transparent 55%),linear-gradient(135deg,#FF453A,#D70015);--cs:rgba(255,59,48,.55);--cs2:#D70015}
+
+.wz-card .ok-burst{padding:14px 6px 6px}
+.wz-card .ok-burst .okc{width:84px;height:84px}
 </style>
 </head>
 <body>
@@ -506,6 +526,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <div class="ovl-in">
     <div class="eyebrow ac">Priming diario</div>
     <h1 class="large" style="margin-top:4px">Programa tu mente</h1>
+    <button class="link-btn" style="margin:2px 0 0;padding:4px 0" onclick="cerrarPriming();go('priming')">Editar mis metas</button>
     <p class="mut" style="margin-top:6px">Escribe tu meta completa <b id="pReq" style="color:var(--txt)">5</b> veces, sin copiar ni pegar.</p>
     <div id="pDef" class="hide">
       <div class="eyebrow mt">Primero define tu meta del año</div>
@@ -549,25 +570,24 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 <!-- ===================== MENTALIDAD ===================== -->
 <section class="screen c-mente" data-r="mentalidad">
   <div class="topbar"></div>
-  <div class="page-head rv"><h1 class="large">Mentalidad</h1><p>Disciplina, foco y dirección. Lo que repites, te construye.</p></div>
-  <div class="card meta-card rv" onclick="go('priming')">
-    <div class="eyebrow ac">Meta del año</div>
-    <p id="mMetaTxt">Define tu meta principal</p>
-    <div class="row sm" id="mSemanaMini"></div>
-  </div>
-  <div class="list rv">
-    <a class="cell c-indigo" onclick="go('priming')"><div class="ic"><svg><use href="#i-pen"/></svg></div><div class="tx"><b>Priming y metas</b><small id="tPrim">Escribe tu meta 5 veces</small></div><svg class="chev"><use href="#i-chev"/></svg></a>
-    <a class="cell c-blue" onclick="go('tareas')"><div class="ic"><svg><use href="#i-list"/></svg></div><div class="tx"><b>Tareas</b><small id="tTar">Tu lista de hoy</small></div><svg class="chev"><use href="#i-chev"/></svg></a>
-    <a class="cell c-orange" onclick="go('pomodoro')"><div class="ic"><svg><use href="#i-timer"/></svg></div><div class="tx"><b>Pomodoro 45/15</b><small id="tPomo">Trabajo profundo + movilidad</small></div><svg class="chev"><use href="#i-chev"/></svg></a>
-    <a class="cell c-teal" onclick="go('meditacion')"><div class="ic"><svg><use href="#i-wind"/></svg></div><div class="tx"><b>Meditación</b><small id="tMed">Respiración guiada o en silencio</small></div><svg class="chev"><use href="#i-chev"/></svg></a>
-    <a class="cell c-emo" onclick="go('visualizacion')"><div class="ic"><svg><use href="#i-eye"/></svg></div><div class="tx"><b>Visualización</b><small id="tVis">2 min narrados, ojos cerrados</small></div><svg class="chev"><use href="#i-chev"/></svg></a>
-    <a class="cell c-gray" onclick="go('codigo')"><div class="ic"><svg><use href="#i-shield"/></svg></div><div class="tx"><b>Código de campeón</b><small>Tus 7 reglas innegociables</small></div><svg class="chev"><use href="#i-chev"/></svg></a>
-  </div>
+  <div class="page-head rv"><h1 class="large">Mentalidad</h1><p>Foco, calma y dirección. Lo que repites, te construye.</p></div>
+  <a class="big-card bc-orange rv" onclick="go('pomodoro')"><svg class="bc-bg"><use href="#i-timer"/></svg>
+    <div class="bc-ic"><svg><use href="#i-timer"/></svg></div>
+    <h3>Pomodoro 45/15</h3><p>Trabajo profundo y movilidad, con campana de ring.</p>
+    <div class="bc-foot"><span class="bc-st" id="tPomo">Listo para el ring</span><span class="bc-go">Empezar<svg><use href="#i-chev"/></svg></span></div></a>
+  <a class="big-card bc-teal rv" onclick="go('meditacion')"><svg class="bc-bg"><use href="#i-wind"/></svg>
+    <div class="bc-ic"><svg><use href="#i-wind"/></svg></div>
+    <h3>Meditación</h3><p>Respiración guiada con voz o meditación en silencio.</p>
+    <div class="bc-foot"><span class="bc-st" id="tMed">5 · 10 · 15 · 20 min</span><span class="bc-go">Empezar<svg><use href="#i-chev"/></svg></span></div></a>
+  <a class="big-card bc-purple rv" onclick="go('visualizacion')"><svg class="bc-bg"><use href="#i-eye"/></svg>
+    <div class="bc-ic"><svg><use href="#i-eye"/></svg></div>
+    <h3>Visualización</h3><p>2 minutos narrados, con los ojos cerrados.</p>
+    <div class="bc-foot"><span class="bc-st" id="tVis">Tu meta, ya lograda</span><span class="bc-go">Empezar<svg><use href="#i-chev"/></svg></span></div></a>
 </section>
 
 <!-- Priming + metas -->
 <section class="screen c-mente" data-r="priming">
-  <div class="topbar"><button class="back" onclick="atras()"><svg><use href="#i-back"/></svg>Mentalidad</button></div>
+  <div class="topbar"><button class="back" onclick="atras()"><svg><use href="#i-back"/></svg>Atrás</button></div>
   <div class="page-head rv"><h1 class="large">Mis metas</h1></div>
   <div class="card rv" id="primEstado"></div>
   <div class="list-h rv">Meta del año · la del priming</div>
@@ -661,30 +681,22 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 <section class="screen c-emo" data-r="emociones">
   <div class="topbar"></div>
   <div class="page-head rv"><h1 class="large">Emociones</h1><p>Identifica lo que sientes. Hazte responsable. Toma el control.</p></div>
-  <div class="card stats3 rv">
-    <div><b id="sRacha">0</b><small>Días seguidos</small></div>
-    <div><b id="sTotal">0</b><small>Registros</small></div>
-    <div><b id="sCumpl">—</b><small>Decisiones cumplidas</small></div>
+  <a class="big-card bc-red rv" onclick="go('presion')"><svg class="bc-bg"><use href="#i-flame"/></svg>
+    <div class="bc-ic"><svg><use href="#i-flame"/></svg></div>
+    <h3>Modo presión</h3><p>1 minuto para recuperar la cabeza fría antes de reaccionar.</p>
+    <div class="bc-foot"><span class="bc-st">Respira · Piensa · Actúa</span><span class="bc-go">Empezar<svg><use href="#i-chev"/></svg></span></div></a>
+  <div class="sec-label rv"><h2>Check-in emocional</h2><span class="mut" id="wzEstado" style="font-size:15px"></span></div>
+  <div class="card wz-card rv" id="wzCard">
+    <div class="wz-top"><div class="wz-prog" id="wzProg"></div><span class="wz-n" id="wzN">1/9</span></div>
+    <div class="wz-body" id="wzBody"></div>
+    <div class="wz-nav" id="wzNav">
+      <button class="btn" id="wzAtras" onclick="wzMover(-1)">Atrás</button>
+      <button class="btn ac" id="wzSig" onclick="wzMover(1)">Siguiente</button>
+    </div>
   </div>
-  <div class="list rv">
-    <a class="cell c-emo" onclick="go('checkin')"><div class="ic"><svg><use href="#i-chat"/></svg></div><div class="tx"><b>Check-in emocional</b><small id="tChk">Identifica · Responsabilízate · Decide</small></div><svg class="chev"><use href="#i-chev"/></svg></a>
-    <a class="cell c-ent alert" onclick="go('presion')"><div class="ic"><svg><use href="#i-flame"/></svg></div><div class="tx"><b>Modo presión</b><small>1 minuto para recuperar la cabeza fría</small></div><svg class="chev"><use href="#i-chev"/></svg></a>
+  <div class="list rv" style="margin-top:18px">
     <a class="cell c-indigo" onclick="go('cierre')"><div class="ic"><svg><use href="#i-moon"/></svg></div><div class="tx"><b>Cierre del día</b><small id="tCie">¿Cumpliste tu decisión?</small></div><svg class="chev"><use href="#i-chev"/></svg></a>
-    <a class="cell c-blue" onclick="go('registro')"><div class="ic"><svg><use href="#i-chart"/></svg></div><div class="tx"><b>Mi registro</b><small>Revisión semanal, patrones y medallas</small></div><svg class="chev"><use href="#i-chev"/></svg></a>
-  </div>
-</section>
-
-<!-- Check-in -->
-<section class="screen c-emo wz" data-r="checkin">
-  <div class="topbar wz-top">
-    <button class="back" onclick="atras()"><svg><use href="#i-x"/></svg></button>
-    <div class="wz-prog" id="wzProg"></div>
-    <span class="wz-n" id="wzN">1/10</span>
-  </div>
-  <div class="wz-body" id="wzBody"></div>
-  <div class="wz-nav">
-    <button class="btn" id="wzAtras" onclick="wzMover(-1)">Atrás</button>
-    <button class="btn ac" id="wzSig" onclick="wzMover(1)">Siguiente</button>
+    <a class="cell c-blue" onclick="go('registro')"><div class="ic"><svg><use href="#i-chart"/></svg></div><div class="tx"><b>Mi registro</b><small>Revisión semanal, racha y medallas</small></div><svg class="chev"><use href="#i-chev"/></svg></a>
   </div>
 </section>
 
@@ -772,6 +784,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 <section class="screen" data-r="ajustes">
   <div class="topbar"><button class="back" onclick="atras()"><svg><use href="#i-back"/></svg>Inicio</button></div>
   <div class="page-head rv"><h1 class="large">Ajustes</h1></div>
+  <a class="list rv" style="display:block" onclick="go('priming')"><div class="cell c-indigo"><div class="ic"><svg><use href="#i-target"/></svg></div><div class="tx"><b>Mis metas</b><small>Meta del año, metas de la semana y priming</small></div><svg class="chev"><use href="#i-chev"/></svg></div></a>
   <div class="card rv"><div class="set-h c-ent"><div class="ic"><svg><use href="#i-bell"/></svg></div><b>Notificaciones</b></div>
     <p class="hint" id="pushInfo">7:00 priming y recuperación · 21:30 cierre · domingo 19:00 revisión</p>
     <div class="row"><button class="btn pri sm" onclick="activarPush()">Activar</button><button class="btn sm" onclick="probarPush()">Probar</button></div></div>
@@ -787,7 +800,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <div class="card rv"><div class="set-h c-gray"><div class="ic"><svg><use href="#i-key"/></svg></div><b>Clave de acceso</b></div>
     <p class="hint">Solo si cambiaste la CLAVE en Apps Script.</p>
     <div class="row"><button class="btn sm" onclick="logout()">Cambiar clave</button></div></div>
-  <p class="foot">Mentalidad 7 · Versión 22</p>
+  <p class="foot">Mentalidad 7 · Versión 23</p>
 </section>
 
 <!-- ===================== BARRA INFERIOR ===================== -->
@@ -946,22 +959,22 @@ const ZONAS={verde:{c:'#34C759',g:'rgba(52,199,89,.14)',t:'#248A3D',n:'Óptima'}
 /* ============================ NAVEGACIÓN ============================ */
 const RUTAS={
   home:{d:0,tab:'home'},ajustes:{d:1,tab:'home',p:'home'},
-  mentalidad:{d:1,tab:'mentalidad',p:'home'},priming:{d:2,tab:'mentalidad',p:'mentalidad'},tareas:{d:2,tab:'mentalidad',p:'mentalidad'},
+  mentalidad:{d:1,tab:'mentalidad',p:'home'},priming:{d:2,tab:'home',p:'home'},tareas:{d:2,tab:'home',p:'home'},
   pomodoro:{d:2,tab:'mentalidad',p:'mentalidad'},meditacion:{d:2,tab:'mentalidad',p:'mentalidad'},visualizacion:{d:2,tab:'mentalidad',p:'mentalidad'},codigo:{d:2,tab:'mentalidad',p:'mentalidad'},
-  emociones:{d:1,tab:'emociones',p:'home'},checkin:{d:2,tab:'emociones',p:'emociones',nobar:1},presion:{d:2,tab:'emociones',p:'emociones'},
+  emociones:{d:1,tab:'emociones',p:'home'},presion:{d:2,tab:'emociones',p:'emociones'},
   cierre:{d:2,tab:'emociones',p:'emociones'},registro:{d:2,tab:'emociones',p:'emociones'},
   recuperacion:{d:1,tab:'recuperacion',p:'home'},conectar:{d:2,tab:'recuperacion',p:'recuperacion'},
   entrenamiento:{d:1,tab:'entrenamiento',p:'home'}
 };
-const ALIAS={semana:'registro',enfoque:'pomodoro',hiit:'entrenamiento'};
+const ALIAS={semana:'registro',enfoque:'pomodoro',hiit:'entrenamiento',checkin:'emociones'};
 let RUTA='';
 function rutaDeHash(){let h=location.hash.replace(/^#\/?/,'');h=ALIAS[h]||h;return RUTAS[h]?h:'home'}
 function go(r){if(location.hash!=='#/'+r)location.hash='#/'+r;else mostrar(r)}
 function atras(){go((RUTAS[RUTA]||{}).p||'home')}
 const AL_MOSTRAR={home:()=>renderHome(true),mentalidad:renderMente,priming:renderPriming,tareas:renderTareas,pomodoro:pomoRender,meditacion:medRender,
-  emociones:renderEmo,checkin:wzAbrir,presion:abrirPresion,cierre:abrirCierre,registro:renderRegistro,recuperacion:()=>renderRec(true),
+  emociones:()=>{renderEmo();wzAbrir()},presion:abrirPresion,cierre:abrirCierre,registro:renderRegistro,recuperacion:()=>renderRec(true),
   conectar:renderGuia,entrenamiento:renderEnt,ajustes:renderAjustes};
-const AL_SALIR={presion:()=>{presOn=false;liberarVoz()},visualizacion:()=>{if(visOn)visualizar()},checkin:()=>{if(sr)sr.stop()}};
+const AL_SALIR={presion:()=>{presOn=false;liberarVoz()},visualizacion:()=>{if(visOn)visualizar()},emociones:()=>{if(sr)sr.stop()}};
 function mostrar(r){
   if(!RUTAS[r])r='home';
   const prev=RUTA;if(prev===r)return;
@@ -1095,16 +1108,10 @@ function renderTareasHome(){
 
 /* ============================ MENTALIDAD ============================ */
 function renderMente(){
-  const m=S.metas||METAS_DEF;
-  $('mMetaTxt').textContent=m.anual||'Define tu meta principal →';
-  $('mSemanaMini').innerHTML=(m.semana||[]).filter(x=>x.t).map(x=>`<span class="mini ${x.ok?'ok':''}">${x.ok?'✓ ':''}${esc(x.t)}</span>`).join('');
-  const e=estadoHoy();
-  $('tPrim').textContent=e.prim?`✓ Hecho hoy · ${m.reps||5} repeticiones`:`Pendiente · escribe tu meta ${m.reps||5} veces`;
-  $('tTar').textContent=e.pend||e.hechasHoy?`${e.pend} pendiente${e.pend===1?'':'s'} · ${e.hechasHoy} hecha${e.hechasHoy===1?'':'s'} hoy`:'Tu lista estilo Recordatorios';
-  const rondas=pomo.rondas&&pomo.rondas.dia===hoy()?pomo.rondas.n:0;
-  $('tPomo').textContent=pomo.fase!=='idle'?'⏱ En curso':rondas?`${rondas} ronda${rondas>1?'s':''} hoy · 45/15`:'Trabajo profundo + movilidad';
-  const dd=dia();$('tMed').textContent=dd.med||dd.resp||S.meditacionHoy?'✓ Practicada hoy':'Respiración guiada o en silencio';
-  $('tVis').textContent=dd.vis?'✓ Hecha hoy':'2 min narrados, ojos cerrados';
+  const rondas=pomo.rondas&&pomo.rondas.dia===hoy()?pomo.rondas.n:0,dd=dia();
+  $('tPomo').textContent=pomo.fase!=='idle'?'⏱ En curso':rondas?`✓ ${rondas} ronda${rondas>1?'s':''} hoy`:'Listo para el ring';
+  $('tMed').textContent=dd.med||dd.resp||S.meditacionHoy?'✓ Practicada hoy':'5 · 10 · 15 · 20 min';
+  $('tVis').textContent=dd.vis?'✓ Hecha hoy':'Tu meta, ya lograda';
 }
 function renderPriming(){
   const m=S.metas||METAS_DEF,e=estadoHoy();
@@ -1495,33 +1502,33 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){pomoTick(
 
 /* ============================ EMOCIONES ============================ */
 function renderEmo(){
-  const r=racha(),ev=S.entries.filter(e=>e.done),e=estadoHoy();
-  contar($('sRacha'),r,700);contar($('sTotal'),S.entries.length,700);
-  $('sCumpl').textContent=ev.length?Math.round(ev.filter(x=>x.done==='SÍ').length/ev.length*100)+'%':'—';
-  $('tChk').textContent=e.checkin?'✓ Hecho hoy · puedes hacer otro':'Identifica · Responsabilízate · Decide';
+  const e=estadoHoy();
+  $('wzEstado').textContent=e.checkin?'✓ Hecho hoy':'';
   $('tCie').textContent=e.cierre?'✓ Día cerrado':new Date().getHours()>=18?'Es hora: evalúa tu día':'¿Cumpliste tu decisión?';
 }
 
 /* ---------- Check-in por pasos ---------- */
 const PASOS=[
-  {k:'emos',f:'Identifica',t:'¿Qué sientes ahora?',h:'Elige una o varias. Nombrarlas ya te da control.'},
+  {k:'q1',f:'Identifica'},
+  {k:'q2',f:'Identifica',h:'Elige una o varias emociones. Nombrarlas ya te da control.'},
   {k:'nivel',f:'Identifica',t:'¿Con qué fuerza?',h:'Qué tan fuerte es la emoción y cuánta energía tienes.'},
-  {k:'q1',f:'Identifica'},{k:'q2',f:'Identifica'},{k:'q3',f:'Identifica'},
+  {k:'q3',f:'Identifica'},
   {k:'q4',f:'Responsabilízate'},{k:'q6',f:'Responsabilízate'},
   {k:'q5',f:'Toma el control'},{k:'q7',f:'Toma el control'},
   {k:'habs',f:'Cierra',t:'Hábitos de campeón',h:'Marca lo que ya hiciste hoy y guarda tu registro.'}
 ];
-const nuevoWZ=()=>({paso:0,emos:[],int:5,ene:5,resp:{},habs:[],meta:''});
+const nuevoWZ=()=>({v:2,paso:0,emos:[],int:5,ene:5,resp:{},habs:[],meta:''});
 let WZ=Object.assign(nuevoWZ(),jget('m7_wz',{}));
+if(WZ.v!==2){WZ.v=2;WZ.paso=0}
 const wzGuardarBorrador=()=>jset('m7_wz',WZ);
-function wzAbrir(){if(WZ.paso>=PASOS.length||WZ.paso<0)WZ.paso=0;$('wzSig').parentElement.classList.remove('hide');wzRender(0)}
+function wzAbrir(){if(WZ.paso>=PASOS.length||WZ.paso<0)WZ.paso=0;$('wzNav').classList.remove('hide');wzRender(0)}
+function wzNuevo(){WZ=nuevoWZ();store.del('m7_wz');wzAbrir()}
 function wzRender(dir){
   const i=WZ.paso,p=PASOS[i],tit=p.t||QS[p.k][0],h=p.h||QS[p.k][1];
   $('wzProg').innerHTML=PASOS.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');
   $('wzN').textContent=(i+1)+'/'+PASOS.length;
   let c='';
-  if(p.k==='emos')c=`<div class="chips">${EMOS.map(e=>`<div class="chip ${WZ.emos.includes(e)?'on':''}" onclick="wzToggle('emos','${e}',this)">${e}</div>`).join('')}</div>`;
-  else if(p.k==='nivel')c=`<div class="card"><div class="eyebrow">Intensidad de la emoción</div><div class="big-num" id="wzIntV">${WZ.int}<small>/10</small></div>
+  if(p.k==='nivel')c=`<div class="card"><div class="eyebrow">Intensidad de la emoción</div><div class="big-num" id="wzIntV">${WZ.int}<small>/10</small></div>
       <input type="range" min="1" max="10" value="${WZ.int}" id="wzInt"><div class="slide-l"><span>La noto</span><span>Me domina</span></div></div>
     <div class="card"><div class="eyebrow">Energía física</div><div class="big-num" id="wzEneV">${WZ.ene}<small>/10</small></div>
       <input type="range" min="1" max="10" value="${WZ.ene}" id="wzEne"><div class="slide-l"><span>Agotado</span><span>A tope</span></div></div>`;
@@ -1531,7 +1538,8 @@ function wzRender(dir){
       <div class="card mt"><div class="eyebrow ac">Resumen</div><div class="resumen"><div><b>Emociones</b><span>${esc(WZ.emos.join(', ')||'—')}</span></div>
       <div><b>Nivel</b><span>Intensidad ${WZ.int}/10 · Energía ${WZ.ene}/10</span></div>${res}</div></div>`;
   }else{
-    c=`<div class="ta-wrap"><textarea id="t_wz" placeholder="Escribe o dicta…">${esc(WZ.resp[p.k]||'')}</textarea><button class="mic" id="d_wz" onclick="dictar('wz')" aria-label="Dictar"><svg><use href="#i-mic"/></svg></button></div>`;
+    if(p.k==='q2')c=`<div class="chips" style="margin-bottom:14px">${EMOS.map(e=>`<div class="chip ${WZ.emos.includes(e)?'on':''}" onclick="wzToggle('emos','${e}',this)">${e}</div>`).join('')}</div>`;
+    c+=`<div class="ta-wrap"><textarea id="t_wz" placeholder="${p.k==='q2'?'Si quieres, descríbelo con tus palabras…':'Escribe o dicta…'}">${esc(WZ.resp[p.k]||'')}</textarea><button class="mic" id="d_wz" onclick="dictar('wz')" aria-label="Dictar"><svg><use href="#i-mic"/></svg></button></div>`;
     if(p.k==='q5'){
       const m=S.metas||METAS_DEF,ops=[m.anual?['Año',m.anual]:null].concat((m.semana||[]).filter(x=>x.t).map(x=>['Semana',x.t])).filter(Boolean);
       if(ops.length)c+=`<div class="eyebrow mt" style="margin-bottom:8px">¿A qué meta aporta?</div><div class="chips">${ops.map(([n,t],j)=>`<div class="chip ${WZ.meta===t?'on':''}" onclick="wzMeta(${j},this)" data-t="${esc(t)}">${n}: ${esc(t.length>34?t.slice(0,34)+'…':t)}</div>`).join('')}</div>`;
@@ -1543,14 +1551,14 @@ function wzRender(dir){
   [['wzInt','int','wzIntV'],['wzEne','ene','wzEneV']].forEach(([id,k,v])=>{const el=$(id);if(!el)return;rangoP(el);el.oninput=()=>{WZ[k]=+el.value;rangoP(el);$(v).innerHTML=el.value+'<small>/10</small>';wzGuardarBorrador()}});
   $('wzAtras').disabled=i===0;
   $('wzSig').textContent=i===PASOS.length-1?'Guardar':'Siguiente';
-  document.querySelector('.screen[data-r="checkin"]').scrollTop=0;
+  if(dir){const c=$('wzCard'),sc=c.closest('.screen'),top=c.getBoundingClientRect().top;
+    if(top<70||top>window.innerHeight*.45)sc.scrollTo({top:sc.scrollTop+top-70,behavior:'smooth'})}
 }
 function wzToggle(k,v,el){const a=WZ[k],i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);el.classList.toggle('on',i<0);wzGuardarBorrador()}
 function wzMeta(j,el){const t=el.dataset.t;WZ.meta=WZ.meta===t?'':t;$$('.step .chip[data-t]').forEach(c=>c.classList.toggle('on',c.dataset.t===WZ.meta));wzGuardarBorrador()}
 function wzMover(d){
   if(sr)sr.stop();
   if(d>0&&WZ.paso===PASOS.length-1)return wzGuardar();
-  if(d>0&&WZ.paso===0&&!WZ.emos.length){toast('Elige al menos una emoción');return}
   WZ.paso=Math.max(0,Math.min(PASOS.length-1,WZ.paso+d));wzGuardarBorrador();wzRender(d);
 }
 function wzGuardar(){
@@ -1562,12 +1570,12 @@ function wzGuardar(){
   guardarS();marcar('checkin');
   const dec=resp.q5;WZ=nuevoWZ();store.del('m7_wz');
   $('wzProg').innerHTML=PASOS.map(()=>'<i class="on"></i>').join('');$('wzN').textContent='✓';
-  $('wzSig').parentElement.classList.add('hide');
+  $('wzNav').classList.add('hide');
   $('wzBody').innerHTML=`<div class="ok-burst"><div class="okc"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></div>
-    <h2 class="large" style="margin-top:22px">Registro guardado</h2>
+    <h2 class="t2" style="margin-top:20px">Registro guardado</h2>
     <p class="mut" style="margin-top:10px;max-width:320px">${dec?'Tu decisión de hoy: <b style="color:var(--txt)">'+esc(dec)+'</b>. Ahora, ejecútala.':'Identificaste, te hiciste responsable y tomaste el control.'}</p>
-    <button class="btn ac block mt" style="max-width:320px" onclick="go('emociones')">Listo</button></div>`;
-  celebrar();renderHome(false);
+    <button class="btn block mt" style="max-width:320px" onclick="wzNuevo()">Nuevo registro</button></div>`;
+  $('wzEstado').textContent='✓ Hecho hoy';celebrar();renderHome(false);
 }
 
 /* ---------- Modo presión ---------- */
@@ -1636,7 +1644,7 @@ function renderRegistro(){
     ${e.habitos?`<p><b>Hábitos:</b> ${esc(e.habitos)}</p>`:''}${e.meta?`<p><b>Meta:</b> ${esc(e.meta)}</p>`:''}
     ${e.q5&&e.row?`<div class="row"><span>¿Cumpliste tu decisión?</span><button class="btn sm" style="${e.done==='SÍ'?'background:var(--green);color:#fff':''}" onclick="done(${e.row},true)">SÍ</button>
     <button class="btn sm" style="${e.done==='NO'?'background:var(--red);color:#fff':''}" onclick="done(${e.row},false)">NO</button></div>`:''}</div>`).join('')
-    ||'<div class="card empty"><p>Aún no tienes registros. Haz tu primer check-in.</p><button class="btn ac" onclick="go(\'checkin\')">Hacer check-in</button></div>';
+    ||'<div class="card empty"><p>Aún no tienes registros. Haz tu primer check-in.</p><button class="btn ac" onclick="go(\'emociones\')">Hacer check-in</button></div>';
 }
 function done(row,v){const e=S.entries.find(x=>x.row===row);if(e)e.done=v?'SÍ':'NO';guardarS();encolar('done',{row,val:v});renderRegistro();toast(v?'Promesa cumplida 🏆':'Mañana se compensa')}
 function chart(d){
