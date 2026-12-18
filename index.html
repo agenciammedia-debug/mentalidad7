@@ -231,7 +231,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 /* ---------- Aviso y celebración ---------- */
 #toast{position:fixed;left:50%;top:calc(var(--top) + 10px);z-index:100;transform:translate(-50%,-30px) scale(.96);opacity:0;pointer-events:none;padding:12px 18px;border-radius:999px;
   background:var(--glass2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--txt);
-  font-weight:600;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.14);transition:transform .45s var(--spring),opacity .25s;max-width:92vw;text-align:center}
+  font-weight:600;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.14);transition:transform .45s var(--spring),opacity .25s;width:max-content;max-width:calc(100vw - 24px);text-align:center}
 #toast.on{transform:translate(-50%,0);opacity:1}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
 .spark{position:absolute;width:8px;height:8px;border-radius:2px;animation:spark 1.1s var(--ease) forwards}
@@ -570,6 +570,22 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   .breath{color:#8E8CF5}
   input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.4)}
 }
+
+/* ---------- Inicio: Salud en una tarjeta con anillos (estilo Actividad de Apple) ---------- */
+.hring{display:flex;align-items:center;gap:18px;padding:14px 16px;border-radius:var(--r);background:var(--card);transition:transform .2s var(--ease)}
+.hring:active{transform:scale(.985)}
+.hring-r{flex:none;width:108px;height:108px}
+.hring-r svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.hring-r circle{fill:none;stroke-width:12;stroke:var(--k)}
+.hring-r .trk{opacity:.18}
+.hring-r .prg{stroke-linecap:round;transition:stroke-dashoffset 1.2s var(--ease)}
+.hring-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.hring-l div{line-height:1.15}
+.hring-l small{display:block;font-size:13px;font-weight:600;color:var(--txt)}
+.hring-l b{display:block;font:700 19px/1.1 var(--rnd);letter-spacing:-.01em;color:var(--k);margin-top:1px}
+.hring-l b em{font:500 13px var(--sys);font-style:normal;color:var(--txt2);margin-left:4px;letter-spacing:0}
+.hring-v{font-size:12px;color:var(--txt2);margin-top:8px}
+@media (prefers-color-scheme:dark){.hring-r .trk{opacity:.28}}
 </style>
 </head>
 <body>
@@ -905,7 +921,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <div class="card rv"><div class="set-h c-gray"><div class="ic"><svg><use href="#i-key"/></svg></div><b>Clave de acceso</b></div>
     <p class="hint">Solo si cambiaste la CLAVE en Apps Script.</p>
     <div class="row"><button class="btn sm" onclick="logout()">Cambiar clave</button></div></div>
-  <p class="foot">Mentalidad 7 · Versión 27</p>
+  <p class="foot">Mentalidad 7 · Versión 28</p>
 </section>
 
 <!-- ===================== BARRA INFERIOR ===================== -->
@@ -958,7 +974,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 const API_URL='https://script.google.com/macros/s/AKfycbzYOdh9rDbDg7uR2P_hMzrQnfEPk9h9K4KjwbfmoE22TbJlwL42tonw8b2EY2Cp1lRS0g/exec';
 /* ===== OneSignal: App ID (público). La REST API Key va SOLO en Code.gs ===== */
 const ONESIGNAL_APP_ID='377e1c1e-32d9-45a9-9b90-63451cf29835';
-const VERSION=27, APP_V=27, ATAJO='M7 Salud';
+const VERSION=27, APP_V=28, ATAJO='M7 Salud';
 
 /* ============================ UTILIDADES ============================ */
 const $=id=>document.getElementById(id);
@@ -1212,19 +1228,22 @@ function renderSaludHome(anim){
     el.innerHTML=`<a class="hk hk-empty" onclick="go('conectar')"><div class="act-ic"><svg><use href="#i-watch"/></svg></div><div style="flex:1"><b>Conecta tu Apple Watch</b><small>Recuperación, sueño y pasos de hoy.</small></div><svg style="color:var(--txt3);width:18px;height:18px;stroke-width:2.6"><use href="#i-chev"/></svg></a>`;
     return;
   }
-  const ult=dias[dias.length-1],z=ZONAS[h.zona]||ZONAS.amarillo,esHoy=ult.dia===hoy();
-  const cuando=esHoy?(ult.act?fmtHora(ult.act):'Hoy'):fmtCorto(ult.dia);
-  const sueP=h.comp&&h.comp.sueno!==''&&h.comp.sueno!=null?Math.round(h.comp.sueno):null,META=10000;
-  const hm=x=>{const m=Math.round(x*60);return`${Math.floor(m/60)}<small>h</small> ${m%60}<small>min</small>`};
-  const card=(id,col,ic,tit,val,sub)=>`<a class="hk" style="--k:${col}" onclick="go('recuperacion')">
-    <div class="hk-h"><span><svg><use href="#${ic}"/></svg>${tit}</span><span class="hk-t">${cuando} <svg><use href="#i-chev"/></svg></span></div>
-    <div class="hk-b"><div class="hk-v">${val}${sub?`<em>${sub}</em>`:''}</div>
-      <div class="hk-r"><svg viewBox="0 0 40 40"><circle class="trk" cx="20" cy="20" r="16"/><circle class="prg" id="${id}" cx="20" cy="20" r="16"/></svg></div></div></a>`;
-  el.innerHTML=
-    card('hkR',z.c,'i-rec','Recuperación',h.score!=null?`${h.score}<small>%</small>`:'—',z.n+(h.titulo?' · '+esc(h.titulo):''))+
-    card('hkS','#32ADE6','i-bed','Sueño',ult.sueno!=null?hm(ult.sueno):'—',sueP!=null?'Puntuación '+sueP:'Sin dato de anoche')+
-    card('hkP','#FF9500','i-steps','Pasos',ult.pasos!=null?fmtN(ult.pasos):'—',ult.pasos!=null?Math.round(ult.pasos/META*100)+'% de '+fmtN(META):'Sin dato');
-  anillo($('hkR'),h.score||0,anim);anillo($('hkS'),sueP||0,anim);anillo($('hkP'),ult.pasos!=null?ult.pasos/META*100:0,anim);
+  const ult=dias[dias.length-1],z=ZONAS[h.zona]||ZONAS.amarillo,esHoy=ult.dia===hoy(),META=10000;
+  const sueP=h.comp&&h.comp.sueno!==''&&h.comp.sueno!=null?Math.round(h.comp.sueno):null;
+  const hm=x=>{const m=Math.round(x*60);return`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')} min`};
+  const oscuro=matchMedia('(prefers-color-scheme: dark)').matches;
+  const C={rec:oscuro?'#30D158':'#34C759',sue:oscuro?'#5AC8FA':'#32ADE6',pas:oscuro?'#FF9F0A':'#FF9500'};
+  const aro=(id,r,col)=>`<g style="--k:${col}"><circle class="trk" cx="60" cy="60" r="${r}"/><circle class="prg" id="${id}" cx="60" cy="60" r="${r}"/></g>`;
+  const fila=(col,t,v,extra)=>`<div style="--k:${col}"><small>${t}</small><b>${v}${extra?`<em>${extra}</em>`:''}</b></div>`;
+  el.innerHTML=`<a class="hring" onclick="go('recuperacion')">
+    <div class="hring-r"><svg viewBox="0 0 120 120">${aro('arR',52,C.rec)}${aro('arS',38,C.sue)}${aro('arP',24,C.pas)}</svg></div>
+    <div class="hring-l">
+      ${fila(C.rec,'Recuperación',h.score!=null?h.score+' %':'—',z.n)}
+      ${fila(C.sue,'Sueño',ult.sueno!=null?hm(ult.sueno):'—',sueP!=null?sueP+' pts':'')}
+      ${fila(C.pas,'Pasos',ult.pasos!=null?fmtN(ult.pasos):'—',ult.pasos!=null?'de '+fmtN(META):'')}
+      ${esHoy?'':`<div class="hring-v">Datos de ${fechaCorta(ult.dia).toLowerCase()}</div>`}
+    </div></a>`;
+  anillo($('arR'),h.score||0,anim);anillo($('arS'),sueP||0,anim);anillo($('arP'),ult.pasos!=null?ult.pasos/META*100:0,anim);
 }
 function renderTareasHome(){
   const g=gruposTareas(),pend=g.hoyV.concat(g.sin),MAX=6;
