@@ -586,6 +586,25 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 .hring-l b em{font:500 13px var(--sys);font-style:normal;color:var(--txt2);margin-left:4px;letter-spacing:0}
 .hring-v{font-size:12px;color:var(--txt2);margin-top:8px}
 @media (prefers-color-scheme:dark){.hring-r .trk{opacity:.28}}
+
+/* ---------- Tareas: interruptor estilo iOS, arrastrar para priorizar, progreso ---------- */
+.rem-in{align-items:center}
+.sw{flex:none;position:relative;width:51px;height:31px;padding:0;border:0;border-radius:16px;background:var(--fill3);transition:background .25s ease}
+.sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .3s var(--spring)}
+.sw[aria-checked="true"]{background:var(--green)}
+.sw[aria-checked="true"] i{transform:translateX(20px)}
+.rem-i{margin:0 -2px 0 0}
+.rem+.rem .rem-in::before{left:16px}
+.rem.drag{z-index:5;overflow:visible;transition:none}
+.rem.drag .rem-in{box-shadow:0 10px 30px rgba(0,0,0,.2);border-radius:12px;background:var(--card2)}
+.ordenando .rem:not(.drag){transition:none}
+.tprog{margin:0 4px 10px}
+.tprog-t{display:flex;justify-content:space-between;font-size:14px;color:var(--txt2);margin-bottom:6px}
+.tprog-t b{font-weight:600;color:var(--green)}
+.tprog-b{height:6px;border-radius:3px;background:var(--fill);overflow:hidden}
+.tprog-b i{display:block;height:100%;width:0;border-radius:3px;background:var(--green);transition:width .6s var(--ease)}
+.rem{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rem-t input{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -686,6 +705,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   </a>
 
   <div class="sec-label rv"><h2>Tareas</h2><a onclick="go('tareas')" id="hTarLink">Ver todas</a></div>
+  <div class="tprog rv" id="hTarProg"><div class="tprog-t"><span id="hTarTxt"></span><b id="hTarPct"></b></div><div class="tprog-b"><i id="hTarBar"></i></div></div>
   <div class="rem-group rv" id="homeTar"></div>
   <div class="rem-group rv mt8"><div class="rem-new"><span class="rem-c add"><svg><use href="#i-plus"/></svg></span>
     <input id="homeNew" class="rem-input" placeholder="Nuevo recordatorio" enterkeyhint="done" autocomplete="off"></div></div>
@@ -733,7 +753,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <button class="link-btn rv" id="btnHechas" onclick="toggleHechas()">Mostrar completadas</button>
   <div class="rem-group hide" id="remDone"></div>
   <button class="link-btn danger hide" id="btnBorrarHechas" onclick="borrarHechas()">Borrar completadas</button>
-  <p class="hint center">Toca el círculo para completar · ⓘ para fecha, hora y repetición · desliza a la izquierda para borrar</p>
+  <p class="hint center">Activa el interruptor para completar · mantén presionada una tarea y arrástrala para priorizar · ⓘ para fecha y hora · desliza a la izquierda para borrar</p>
 </section>
 
 <!-- Pomodoro -->
@@ -921,7 +941,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <div class="card rv"><div class="set-h c-gray"><div class="ic"><svg><use href="#i-key"/></svg></div><b>Clave de acceso</b></div>
     <p class="hint">Solo si cambiaste la CLAVE en Apps Script.</p>
     <div class="row"><button class="btn sm" onclick="logout()">Cambiar clave</button></div></div>
-  <p class="foot">Mentalidad 7 · Versión 28</p>
+  <p class="foot">Mentalidad 7 · Versión 29</p>
 </section>
 
 <!-- ===================== BARRA INFERIOR ===================== -->
@@ -974,7 +994,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 const API_URL='https://script.google.com/macros/s/AKfycbzYOdh9rDbDg7uR2P_hMzrQnfEPk9h9K4KjwbfmoE22TbJlwL42tonw8b2EY2Cp1lRS0g/exec';
 /* ===== OneSignal: App ID (público). La REST API Key va SOLO en Code.gs ===== */
 const ONESIGNAL_APP_ID='377e1c1e-32d9-45a9-9b90-63451cf29835';
-const VERSION=27, APP_V=28, ATAJO='M7 Salud';
+const VERSION=29, APP_V=29, ATAJO='M7 Salud';
 
 /* ============================ UTILIDADES ============================ */
 const $=id=>document.getElementById(id);
@@ -1056,7 +1076,7 @@ function reportarError(msg,det){
 }
 addEventListener('error',e=>reportarError(e.message,(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno+' '+(e.error&&e.error.stack||'')));
 addEventListener('unhandledrejection',e=>{const r=e.reason||{};if(r.red||r.srv)return;reportarError(r.message||String(r),r.stack)});
-function avisoBackend(){if(avisado)return;avisado=true;toast('Actualiza Code.gs en Apps Script (versión 27)')}
+function avisoBackend(){if(avisado)return;avisado=true;toast('Actualiza Code.gs en Apps Script (versión 29)')}
 window.addEventListener('online',()=>cargar(true));
 
 /* ============================ ESTADO ============================ */
@@ -1246,11 +1266,12 @@ function renderSaludHome(anim){
   anillo($('arR'),h.score||0,anim);anillo($('arS'),sueP||0,anim);anillo($('arP'),ult.pasos!=null?ult.pasos/META*100:0,anim);
 }
 function renderTareasHome(){
-  const g=gruposTareas(),pend=g.hoyV.concat(g.sin),MAX=6;
-  $('homeTar').innerHTML=pend.length?pend.slice(0,MAX).map(remHTML).join('')+(pend.length>MAX?`<a class="rem-more" onclick="go('tareas')">${pend.length-MAX} más…</a>`:'')
-    :`<div class="rem-empty">${g.prox.length?'Nada para hoy. '+g.prox.length+' próxima'+(g.prox.length>1?'s':'')+' en tu lista.':'Sin pendientes. Escribe tu próxima tarea abajo.'}</div>`;
-  const hechas=TAREAS.filter(t=>t.completada&&dkey(t.completada)===hoy()).length;
-  $('hTarLink').textContent=hechas?`${hechas} hecha${hechas>1?'s':''} hoy · Ver todas`:'Ver todas';
+  const pend=pendientes(),hechas=TAREAS.filter(t=>t.completada&&dkey(t.completada)===hoy()).length,total=pend.length+hechas;
+  $('homeTar').innerHTML=pend.length?pend.map(remHTML).join(''):'<div class="rem-empty">Sin pendientes. Escribe tu próxima tarea abajo.</div>';
+  $('hTarProg').classList.toggle('hide',!total);
+  $('hTarTxt').textContent=`${hechas} de ${total} completada${total===1?'':'s'} hoy`;
+  $('hTarPct').textContent=total?Math.round(hechas/total*100)+' %':'';
+  $('hTarBar').style.width=(total?hechas/total*100:0)+'%';
 }
 
 /* ============================ MENTALIDAD ============================ */
@@ -1339,11 +1360,14 @@ function remHTML(t){
   if(t.rep)meta.push(`<span><svg><use href="#i-repeat"/></svg>${REPETIR[t.rep]||''}</span>`);
   if(t.racha>1)meta.push(`<span class="rach">🔥 ${t.racha}</span>`);
   return `<div class="rem${t.hecho?' done':''}" data-id="${esc(t.id)}"><button class="rem-del" onclick="tarBorrar('${esc(t.id)}')">Eliminar</button>
-  <div class="rem-in"><button class="rem-c" aria-label="Completar" onclick="tarToggle('${esc(t.id)}')"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></button>
+  <div class="rem-in">
   <div class="rem-b"><div class="rem-t" onclick="tarEditar('${esc(t.id)}',this)">${esc(t.texto)}</div>${meta.length?`<div class="rem-m">${meta.join('')}</div>`:''}</div>
-  <button class="rem-i" aria-label="Detalles" onclick="tarDetalle('${esc(t.id)}')"><svg><use href="#i-info"/></svg></button></div></div>`;
+  <button class="rem-i" aria-label="Detalles" onclick="tarDetalle('${esc(t.id)}')"><svg><use href="#i-info"/></svg></button>
+  <button class="sw" role="switch" aria-checked="${t.hecho}" aria-label="Completada" onclick="tarToggle('${esc(t.id)}')"><i></i></button></div></div>`;
 }
 const claveOrden=t=>(t.fecha||'')+' '+(t.hora||'99:99');
+/** Pendientes en tu orden de prioridad (mantén presionada una tarea y arrástrala para moverla) */
+const pendientes=()=>TAREAS.filter(t=>!t.hecho).map((t,i)=>[t,i]).sort((a,b)=>((a[0].orden??1e9)-(b[0].orden??1e9))||a[1]-b[1]).map(x=>x[0]);
 /** Pendientes en 3 grupos: hoy y atrasadas · sin fecha · próximas */
 function gruposTareas(){
   const h=hoy(),pend=TAREAS.filter(t=>!t.hecho);
@@ -1357,11 +1381,10 @@ function renderTareas(){
   const hechasHoy=TAREAS.filter(t=>t.completada&&dkey(t.completada)===h).length;
   $('tarFecha').textContent=new Date().toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'});
   $('tarResumen').textContent=`${g.pend.length} pendiente${g.pend.length===1?'':'s'} · ${hechasHoy} completada${hechasHoy===1?'':'s'} hoy`;
-  const base=g.hoyV.length+g.sin.length+hechasHoy;$('tarBar').style.width=(base?hechasHoy/base*100:0)+'%';
-  const sec=(t,a)=>a.length?`<div class="rem-sec">${t}</div><div class="rem-group">${a.map(remHTML).join('')}</div>`:'';
-  $('remList').className='';
-  $('remList').innerHTML=g.pend.length?(g.hoyV.length&&(g.sin.length||g.prox.length)?sec('Hoy',g.hoyV)+sec('Sin fecha',g.sin):`<div class="rem-group">${g.hoyV.concat(g.sin).map(remHTML).join('')}</div>`)+sec('Próximas',g.prox)
-    :'<div class="rem-group"><div class="rem-empty">Sin pendientes. Escribe tu próxima tarea abajo.</div></div>';
+  const base=g.pend.length+hechasHoy;$('tarBar').style.width=(base?hechasHoy/base*100:0)+'%';
+  const pend=pendientes();
+  $('remList').className='rem-group';
+  $('remList').innerHTML=pend.length?pend.map(remHTML).join(''):'<div class="rem-empty">Sin pendientes. Escribe tu próxima tarea abajo.</div>';
   $('remDone').innerHTML=hechas.map(remHTML).join('');
   $('btnHechas').classList.toggle('hide',!hechas.length);
   $('btnHechas').textContent=(verHechas?'Ocultar':'Mostrar')+` completadas (${hechas.length})`;
@@ -1372,9 +1395,10 @@ function toggleHechas(){verHechas=!verHechas;renderTareas()}
 function renderListas(){renderTareas();renderTareasHome();renderMente()}
 function tarAgregar(inputId){
   const inp=$(inputId||'remNew'),txt=inp.value.trim();if(!txt)return;
-  const t={id:uid(),texto:txt,hecho:false,creada:Date.now(),completada:0};
+  const orden=TAREAS.reduce((m,x)=>Math.max(m,x.orden??-1),-1)+1;
+  const t={id:uid(),texto:txt,hecho:false,creada:Date.now(),completada:0,orden};
   TAREAS.push(t);guardarTareas();inp.value='';renderListas();
-  encolar('tarea',{op:'add',id:t.id,texto:t.texto});
+  encolar('tarea',{op:'add',id:t.id,texto:t.texto,orden});
 }
 const remEls=id=>$$(`.rem[data-id="${CSS.escape(id)}"]`);
 function tarToggle(id){
@@ -1382,21 +1406,22 @@ function tarToggle(id){
   if(t.rep&&!t.hecho){
     const h=hoy();t.racha=(t.fecha&&t.fecha<h)?1:(t.racha||0)+1;t.completada=Date.now();t.fecha=sigFecha(t.fecha,t.rep,h);guardarTareas();
     encolar('tarea',{op:'set',id,hecho:true});
-    remEls(id).forEach(el=>el.classList.add('done'));
-    setTimeout(()=>{remEls(id).forEach(e2=>e2.classList.add('gone'));setTimeout(renderListas,420)},650);
+    remEls(id).forEach(el=>{el.classList.add('done');const w=el.querySelector('.sw');if(w)w.setAttribute('aria-checked','true')});
+    setTimeout(renderListas,900);
     toast((t.racha>1?`🔥 Racha de ${t.racha}`:'✓ Hecha')+' · próxima: '+fechaCorta(t.fecha).toLowerCase());
     return;
   }
   t.hecho=!t.hecho;t.completada=t.hecho?Date.now():0;guardarTareas();
   encolar('tarea',{op:'set',id,hecho:t.hecho});
-  remEls(id).forEach(el=>el.classList.toggle('done',t.hecho));
+  remEls(id).forEach(el=>{el.classList.toggle('done',t.hecho);const w=el.querySelector('.sw');if(w)w.setAttribute('aria-checked',String(t.hecho))});
   if(t.hecho){
     const quedan=TAREAS.filter(x=>!x.hecho).length;
-    setTimeout(()=>{remEls(id).forEach(e2=>{if(!e2.closest('#remDone'))e2.classList.add('gone')});setTimeout(renderListas,420)},650);
+    setTimeout(()=>{remEls(id).forEach(e2=>{if(!e2.closest('#remDone'))e2.classList.add('gone')});setTimeout(renderListas,420)},700);
     if(!quedan){setTimeout(()=>{celebrar();toast('¡Todo hecho! Disciplina pura 🏆')},500)}
   }else setTimeout(renderListas,250);
 }
 function tarEditar(id,el){
+  if(Date.now()-finArrastre<500)return;
   const rem=el.closest('.rem');if(rem.classList.contains('open')){rem.classList.remove('open');return}
   if(el.querySelector('input'))return;
   const t=TAREAS.find(x=>x.id===id);if(!t)return;
@@ -1435,6 +1460,44 @@ function borrarHechas(){
   if(!confirm(`¿Borrar ${ids.length} tarea${ids.length>1?'s':''} completada${ids.length>1?'s':''}?`))return;
   TAREAS=TAREAS.filter(t=>!t.hecho);guardarTareas();encolar('tarea',{op:'clear',ids});renderListas();
 }
+// Mantén presionada una tarea y arrástrala arriba o abajo para darle prioridad
+let arrastre=null,finArrastre=0;
+(function(){
+  let timer=null,cand=null,x0=0,y0=0;
+  const cancelar=()=>{clearTimeout(timer);timer=null;cand=null};
+  document.addEventListener('touchstart',e=>{
+    cancelar();if(e.touches.length>1)return;
+    const r=e.target.closest&&e.target.closest('#homeTar .rem,#remList .rem');
+    if(!r||r.classList.contains('open')||e.target.closest('.sw,.rem-i,.rem-del,input'))return;
+    cand=r;x0=e.touches[0].clientX;y0=e.touches[0].clientY;
+    timer=setTimeout(()=>{
+      if(!cand)return;const list=cand.parentElement;
+      arrastre={el:cand,list,y0,dy:0};cand.classList.add('drag');list.classList.add('ordenando');
+      if(navigator.vibrate)navigator.vibrate(10);
+    },380);
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    const t=e.touches[0];
+    if(!arrastre){if(cand&&(Math.abs(t.clientX-x0)>8||Math.abs(t.clientY-y0)>8))cancelar();return}
+    e.preventDefault();
+    const a=arrastre;a.dy=t.clientY-a.y0;a.el.style.transform=`translateY(${a.dy}px) scale(1.02)`;
+    const rr=a.el.getBoundingClientRect(),mid=rr.top+rr.height/2;
+    let n=a.el.nextElementSibling;while(n&&!n.classList.contains('rem'))n=n.nextElementSibling;
+    let p=a.el.previousElementSibling;while(p&&!p.classList.contains('rem'))p=p.previousElementSibling;
+    if(n){const nr=n.getBoundingClientRect();if(mid>nr.top+nr.height/2){a.list.insertBefore(n,a.el);a.y0+=nr.height;a.dy=t.clientY-a.y0;a.el.style.transform=`translateY(${a.dy}px) scale(1.02)`}}
+    if(p){const pr=p.getBoundingClientRect();if(mid<pr.top+pr.height/2){a.list.insertBefore(a.el,p);a.y0-=pr.height;a.dy=t.clientY-a.y0;a.el.style.transform=`translateY(${a.dy}px) scale(1.02)`}}
+  },{passive:false});
+  const soltar=()=>{
+    cancelar();if(!arrastre)return;const a=arrastre;arrastre=null;finArrastre=Date.now();
+    a.el.style.transform='';a.el.classList.remove('drag');a.list.classList.remove('ordenando');
+    const ids=[...a.list.querySelectorAll('.rem')].map(x=>x.dataset.id);
+    const resto=pendientes().map(t=>t.id).filter(id=>!ids.includes(id));
+    const orden=ids.concat(resto);
+    orden.forEach((id,i)=>{const t=TAREAS.find(x=>x.id===id);if(t)t.orden=i});
+    guardarTareas();encolar('tarea',{op:'orden',ids:orden});setTimeout(renderListas,60);
+  };
+  document.addEventListener('touchend',soltar,{passive:true});document.addEventListener('touchcancel',soltar,{passive:true});
+})();
 // Deslizar a la izquierda para borrar
 (function(){
   let el=null,x0=0,y0=0,dx=0,mov=false;
@@ -1445,7 +1508,7 @@ function borrarHechas(){
     el=inn.parentElement;x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;mov=false;
   },{passive:true});
   document.addEventListener('touchmove',e=>{
-    if(!el)return;const t=e.touches[0];dx=t.clientX-x0;const dy=t.clientY-y0;
+    if(!el)return;if(arrastre){el=null;return}const t=e.touches[0];dx=t.clientX-x0;const dy=t.clientY-y0;
     if(!mov&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){mov=true;cerrarTodo(el);el.classList.add('swipe')}
     if(mov){const base=el.classList.contains('open')?-92:0;const x=Math.max(-120,Math.min(0,base+dx));el.firstElementChild.nextElementSibling.style.transition='none';el.firstElementChild.nextElementSibling.style.transform=`translateX(${x}px)`}
   },{passive:true});
@@ -2161,7 +2224,7 @@ medirHueco();addEventListener('load',medirHueco);addEventListener('orientationch
     sc=s;y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;activo=false;
   },{passive:true});
   document.addEventListener('touchmove',e=>{
-    if(!sc)return;const t=e.touches[0];dy=t.clientY-y0;const dx=t.clientX-x0;
+    if(!sc)return;if(arrastre){sc=null;activo=false;ind.style.opacity=0;return}const t=e.touches[0];dy=t.clientY-y0;const dx=t.clientX-x0;
     if(!activo){if(dy>10&&dy>Math.abs(dx)*1.5&&sc.scrollTop<=0){activo=true;ind.style.transition='none'}else if(Math.abs(dx)>10||dy<-6){sc=null;return}else return}
     const d=Math.min(110,dy*.5);ind.style.opacity=Math.min(1,d/40);ind.style.transform=`translate(-50%,${d}px) rotate(${d*4}deg)`;ind.classList.toggle('listo',d>=UMBRAL);
   },{passive:true});
