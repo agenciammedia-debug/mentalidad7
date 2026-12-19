@@ -605,6 +605,19 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 .tprog-b i{display:block;height:100%;width:0;border-radius:3px;background:var(--green);transition:width .6s var(--ease)}
 .rem{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rem-t input{-webkit-user-select:text;user-select:text}
+
+/* Inicio: Salud = anillos de recuperación y sueño + entrenamiento recomendado */
+.hcard{border-radius:var(--r);background:var(--card);overflow:hidden}
+.hcard .hring{border-radius:0;background:none}
+.hring-l{gap:10px}
+.hent{display:flex;align-items:center;gap:12px;padding:12px 16px 14px;border-top:.5px solid var(--sep);transition:background .15s}
+.hent:active{background:var(--press)}
+.hent-i{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--k);color:#fff}
+.hent-i svg{width:18px;height:18px;stroke-width:2.3}
+.hent-t{flex:1;min-width:0}
+.hent-t b{display:block;font-size:16px;font-weight:600}
+.hent-t small{display:block;font-size:13px;color:var(--txt2);margin-top:2px;line-height:1.35}
+.hent .chev{flex:none;width:16px;height:16px;stroke-width:2.6;color:var(--txt3)}
 </style>
 </head>
 <body>
@@ -941,7 +954,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <div class="card rv"><div class="set-h c-gray"><div class="ic"><svg><use href="#i-key"/></svg></div><b>Clave de acceso</b></div>
     <p class="hint">Solo si cambiaste la CLAVE en Apps Script.</p>
     <div class="row"><button class="btn sm" onclick="logout()">Cambiar clave</button></div></div>
-  <p class="foot">Mentalidad 7 · Versión 29</p>
+  <p class="foot">Mentalidad 7 · Versión 30</p>
 </section>
 
 <!-- ===================== BARRA INFERIOR ===================== -->
@@ -994,7 +1007,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 const API_URL='https://script.google.com/macros/s/AKfycbzYOdh9rDbDg7uR2P_hMzrQnfEPk9h9K4KjwbfmoE22TbJlwL42tonw8b2EY2Cp1lRS0g/exec';
 /* ===== OneSignal: App ID (público). La REST API Key va SOLO en Code.gs ===== */
 const ONESIGNAL_APP_ID='377e1c1e-32d9-45a9-9b90-63451cf29835';
-const VERSION=29, APP_V=29, ATAJO='M7 Salud';
+const VERSION=29, APP_V=30, ATAJO='M7 Salud';
 
 /* ============================ UTILIDADES ============================ */
 const $=id=>document.getElementById(id);
@@ -1248,22 +1261,25 @@ function renderSaludHome(anim){
     el.innerHTML=`<a class="hk hk-empty" onclick="go('conectar')"><div class="act-ic"><svg><use href="#i-watch"/></svg></div><div style="flex:1"><b>Conecta tu Apple Watch</b><small>Recuperación, sueño y pasos de hoy.</small></div><svg style="color:var(--txt3);width:18px;height:18px;stroke-width:2.6"><use href="#i-chev"/></svg></a>`;
     return;
   }
-  const ult=dias[dias.length-1],z=ZONAS[h.zona]||ZONAS.amarillo,esHoy=ult.dia===hoy(),META=10000;
+  const ult=dias[dias.length-1],z=ZONAS[h.zona]||ZONAS.amarillo,esHoy=ult.dia===hoy(),sg=sugerencia(h.zona);
   const sueP=h.comp&&h.comp.sueno!==''&&h.comp.sueno!=null?Math.round(h.comp.sueno):null;
   const hm=x=>{const m=Math.round(x*60);return`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')} min`};
   const oscuro=matchMedia('(prefers-color-scheme: dark)').matches;
-  const C={rec:oscuro?'#30D158':'#34C759',sue:oscuro?'#5AC8FA':'#32ADE6',pas:oscuro?'#FF9F0A':'#FF9500'};
+  const C={rec:oscuro?'#30D158':'#34C759',sue:oscuro?'#5AC8FA':'#32ADE6'};
   const aro=(id,r,col)=>`<g style="--k:${col}"><circle class="trk" cx="60" cy="60" r="${r}"/><circle class="prg" id="${id}" cx="60" cy="60" r="${r}"/></g>`;
   const fila=(col,t,v,extra)=>`<div style="--k:${col}"><small>${t}</small><b>${v}${extra?`<em>${extra}</em>`:''}</b></div>`;
-  el.innerHTML=`<a class="hring" onclick="go('recuperacion')">
-    <div class="hring-r"><svg viewBox="0 0 120 120">${aro('arR',52,C.rec)}${aro('arS',38,C.sue)}${aro('arP',24,C.pas)}</svg></div>
-    <div class="hring-l">
-      ${fila(C.rec,'Recuperación',h.score!=null?h.score+' %':'—',z.n)}
-      ${fila(C.sue,'Sueño',ult.sueno!=null?hm(ult.sueno):'—',sueP!=null?sueP+' pts':'')}
-      ${fila(C.pas,'Pasos',ult.pasos!=null?fmtN(ult.pasos):'—',ult.pasos!=null?'de '+fmtN(META):'')}
-      ${esHoy?'':`<div class="hring-v">Datos de ${fechaCorta(ult.dia).toLowerCase()}</div>`}
-    </div></a>`;
-  anillo($('arR'),h.score||0,anim);anillo($('arS'),sueP||0,anim);anillo($('arP'),ult.pasos!=null?ult.pasos/META*100:0,anim);
+  el.innerHTML=`<div class="hcard">
+    <a class="hring" onclick="go('recuperacion')">
+      <div class="hring-r"><svg viewBox="0 0 120 120">${aro('arR',50,C.rec)}${aro('arS',35,C.sue)}</svg></div>
+      <div class="hring-l">
+        ${fila(C.rec,'Recuperación',h.score!=null?h.score+' %':'—',z.n)}
+        ${fila(C.sue,'Sueño',ult.sueno!=null?hm(ult.sueno):'—',sueP!=null?sueP+' pts':'')}
+        ${esHoy?'':`<div class="hring-v">Datos de ${fechaCorta(ult.dia).toLowerCase()}</div>`}
+      </div></a>
+    <a class="hent" style="--k:${z.c}" onclick="go('entrenamiento')"><span class="hent-i"><svg><use href="#i-bolt"/></svg></span>
+      <span class="hent-t"><b>${sg.corta.replace('Hoy: ','')}</b><small>${sg.txt}</small></span><svg class="chev"><use href="#i-chev"/></svg></a>
+  </div>`;
+  anillo($('arR'),h.score||0,anim);anillo($('arS'),sueP||0,anim);
 }
 function renderTareasHome(){
   const pend=pendientes(),hechas=TAREAS.filter(t=>t.completada&&dkey(t.completada)===hoy()).length,total=pend.length+hechas;
