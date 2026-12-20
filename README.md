@@ -16,7 +16,7 @@ icons/  audio/ (sin cambios)
 1. Apps Script: pega el nuevo `Code.gs`, completa `CLAVE` y `ONESIGNAL_API_KEY`, ejecuta `setup`,
    luego *Implementar > Administrar implementaciones > ✏️ > Nueva versión*.
 2. GitHub: sube `index.html`, `sw.js`, `manifest.json` y `README.md`.
-3. iPhone: cierra la app por completo y ábrela dos veces. En *Ajustes* debe decir **Versión 30**.
+3. iPhone: cierra la app por completo y ábrela dos veces. En *Ajustes* debe decir **Versión 31**.
 
 ## Apple Watch
 Recuperación → *Cómo conectarlo*: guía paso a paso para crear el Atajo **M7 Salud**.
