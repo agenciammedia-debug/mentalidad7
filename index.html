@@ -618,6 +618,25 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 .hent-t b{display:block;font-size:16px;font-weight:600}
 .hent-t small{display:block;font-size:13px;color:var(--txt2);margin-top:2px;line-height:1.35}
 .hent .chev{flex:none;width:16px;height:16px;stroke-width:2.6;color:var(--txt3)}
+
+/* ---------- Programa tu mente: barra, campo que crece y afirmaciones ---------- */
+.pbar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.pbar-b{flex:1;height:4px;border-radius:2px;background:var(--fill);overflow:hidden}
+.pbar-b i{display:block;height:100%;width:0;border-radius:2px;background:var(--indigo);transition:width .5s var(--ease)}
+.pbar span{font:600 13px var(--rnd);color:var(--txt2);min-width:28px;text-align:right}
+#pIn{min-height:0;height:auto;overflow:hidden;background:var(--card);line-height:1.4;padding:13px 14px}
+.afi-h{display:flex;align-items:baseline;justify-content:space-between;margin-top:22px}
+.afi-h h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.afi-h span{font:600 14px var(--rnd);color:var(--txt2)}
+.afi{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:12px -18px 0;padding:2px 18px 6px;scroll-padding:0 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.afi::-webkit-scrollbar{display:none}
+.afi-c{flex:0 0 84%;scroll-snap-align:center;min-height:190px;padding:20px 20px 22px;border-radius:20px;background:var(--card);display:flex;flex-direction:column;justify-content:space-between}
+.afi-k{font-size:13px;font-weight:600;color:var(--c)}
+.afi-c p{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.28;margin-top:16px}
+.afi-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.afi-dots i{width:6px;height:6px;border-radius:50%;background:var(--fill3);transition:background .2s,transform .2s}
+.afi-dots i.on{background:var(--indigo);transform:scale(1.25)}
+#pFin:disabled{opacity:1;background:var(--fill);color:var(--txt3)}
 </style>
 </head>
 <body>
@@ -689,6 +708,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
     <h1 class="large" style="margin-top:4px">Programa tu mente</h1>
     <button class="link-btn" style="margin:2px 0 0;padding:4px 0" onclick="cerrarPriming();go('priming')">Editar mis metas</button>
     <p class="mut" style="margin-top:6px">Escribe tu meta completa <b id="pReq" style="color:var(--txt)">5</b> veces, sin copiar ni pegar.</p>
+    <div class="pbar"><div class="pbar-b"><i id="pBar"></i></div><span id="pCount">0/5</span></div>
     <div id="pDef" class="hide">
       <div class="eyebrow mt">Primero define tu meta del año</div>
       <textarea id="pDefTxt" class="mt8" style="background:var(--card)" placeholder="Ej: Facturo S/ 30,000 al mes con mi agencia antes de diciembre de 2027"></textarea>
@@ -696,11 +716,16 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
     </div>
     <div id="pWork">
       <div class="prim-meta" id="pMeta"></div>
-      <div class="prim-count"><div class="prim-ring"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="50"/><circle class="prg" id="pRing" cx="60" cy="60" r="50"/></svg><b id="pCount">0/5</b></div></div>
-      <textarea id="pIn" style="background:var(--card)" placeholder="Escribe tu meta aquí…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false"></textarea>
-      <button class="btn ac block mt" onclick="primRep()">Listo, otra vez</button>
-      <button id="pFin" class="btn block mt8 hide" onclick="primFin()">Terminar priming</button>
+      <textarea id="pIn" rows="1" placeholder="Escribe tu meta aquí…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false"></textarea>
+      <button class="btn ac block mt" id="pRepBtn" onclick="primRep()">Listo, otra vez</button>
       <div class="prim-list" id="pList"></div>
+      <div id="pAfi" class="hide">
+        <div class="afi-h"><h2>Ahora pregúntatelo en voz alta</h2><span id="afiN">1/10</span></div>
+        <p class="mut" style="margin-top:2px">Desliza para ver la siguiente. Con la última se desbloquea el botón.</p>
+        <div class="afi" id="afiTrack"></div>
+        <div class="afi-dots" id="afiDots"></div>
+      </div>
+      <button id="pFin" class="btn block mt hide" disabled onclick="primFin()">Terminar priming</button>
     </div>
   </div>
 </div>
@@ -955,7 +980,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
   <div class="card rv"><div class="set-h c-gray"><div class="ic"><svg><use href="#i-key"/></svg></div><b>Clave de acceso</b></div>
     <p class="hint">Solo si cambiaste la CLAVE en Apps Script.</p>
     <div class="row"><button class="btn sm" onclick="logout()">Cambiar clave</button></div></div>
-  <p class="foot">Mentalidad 7 · Versión 31</p>
+  <p class="foot">Mentalidad 7 · Versión 32</p>
 </section>
 
 <!-- ===================== BARRA INFERIOR ===================== -->
@@ -1008,7 +1033,7 @@ body.full .tabbar,body.nobar .tabbar{transform:translateY(160%);opacity:0;pointe
 const API_URL='https://script.google.com/macros/s/AKfycbzYOdh9rDbDg7uR2P_hMzrQnfEPk9h9K4KjwbfmoE22TbJlwL42tonw8b2EY2Cp1lRS0g/exec';
 /* ===== OneSignal: App ID (público). La REST API Key va SOLO en Code.gs ===== */
 const ONESIGNAL_APP_ID='377e1c1e-32d9-45a9-9b90-63451cf29835';
-const VERSION=29, APP_V=31, ATAJO='M7 Salud';
+const VERSION=29, APP_V=32, ATAJO='M7 Salud';
 
 /* ============================ UTILIDADES ============================ */
 const $=id=>document.getElementById(id);
@@ -1321,12 +1346,40 @@ function revisarPriming(){
   if(S.primingHoy){store.set('m7_prim',hoy());return false}
   abrirPriming();return true;
 }
+/* Afirmaciones en forma de pregunta (después de escribir tu meta) */
+const AFIRMACIONES=[
+  ['Empresario','¿Por qué soy cada día más disciplinado, enfocado y determinado para conseguir nuevos clientes?'],
+  ['Empresario','¿Por qué logro generar confianza en clientes y cerrar ventas fácilmente?'],
+  ['Empresario','¿Por qué cada día soy el mejor vendedor y empresario del mundo?'],
+  ['Empresario','¿Por qué está fácil conseguir clientes para mí gracias a mi enfoque y ejecución diaria?'],
+  ['Empresario','¿Por qué mis negocios crecen de manera constante y sólida?'],
+  ['Transformación física','¿Por qué tengo tanta disciplina y determinación para entrenar?'],
+  ['Transformación física','¿Por qué está fácil ir al gimnasio y reventar mis músculos?'],
+  ['Transformación física','¿Por qué me comporto, entreno y juego como Cristiano Ronaldo?'],
+  ['Transformación física','¿Por qué soy el más rápido y fuerte del mundo?'],
+  ['Transformación física','¿Por qué siempre meto goles y mi equipo siempre gana?']
+];
+let afiVista=0;
+function afiMontar(){
+  const tr=$('afiTrack');afiVista=0;
+  tr.innerHTML=AFIRMACIONES.map(([c,t],i)=>`<div class="afi-c ${c==='Empresario'?'c-blue':'c-orange'}"><div class="afi-k">${c} · ${i%5+1}/5</div><p>${esc(t)}</p></div>`).join('');
+  $('afiDots').innerHTML=AFIRMACIONES.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+  tr.scrollLeft=0;afiEstado(0);
+  tr.onscroll=()=>{const w=tr.firstElementChild.getBoundingClientRect().width+12,i=Math.round(tr.scrollLeft/w);afiEstado(Math.max(0,Math.min(AFIRMACIONES.length-1,i)))};
+}
+function afiEstado(i){
+  const n=AFIRMACIONES.length;afiVista=Math.max(afiVista,i);
+  $('afiN').textContent=(i+1)+'/'+n;$$('#afiDots i').forEach((d,j)=>d.classList.toggle('on',j===i));
+  const listo=afiVista>=n-1,b=$('pFin');
+  b.disabled=!listo;b.classList.toggle('ac',listo);b.textContent=listo?'Terminar priming':'Desliza hasta la última ('+(i+1)+'/'+n+')';
+}
+const pInAlto=()=>{const t=$('pIn');t.style.height='auto';if(t.offsetParent&&t.scrollHeight)t.style.height=t.scrollHeight+'px'};
 function abrirPriming(manual){
   const m=S.metas||METAS_DEF;prim={n:0,t0:Date.now()};
   const req=m.reps||5;$('pReq').textContent=req;
   $('pDef').classList.toggle('hide',!!m.anual);$('pWork').classList.toggle('hide',!m.anual);
-  $('pMeta').textContent=m.anual||'';$('pCount').textContent='0/'+req;$('pList').innerHTML='';$('pIn').value='';$('pFin').classList.add('hide');
-  anillo($('pRing'),0);$('pCerrar').classList.toggle('hide',!(manual||estadoHoy().prim));$('oPrim').classList.add('on');$('oPrim').scrollTop=0;
+  $('pMeta').textContent=m.anual||'';$('pCount').textContent='0/'+req;$('pList').innerHTML='';$('pIn').value='';pInAlto();$('pFin').classList.add('hide');
+  $('pBar').style.width='0%';$('pAfi').classList.add('hide');$('pIn').classList.remove('hide');$('pList').classList.remove('hide');$('pRepBtn').classList.remove('hide');$('pCerrar').classList.toggle('hide',!(manual||estadoHoy().prim));$('oPrim').classList.add('on');$('oPrim').scrollTop=0;requestAnimationFrame(pInAlto);
 }
 function cerrarPriming(){$('pIn').blur();$('oPrim').classList.remove('on')}
 function primDefinir(){
@@ -1337,13 +1390,16 @@ function primRep(){
   const v=$('pIn').value,m=S.metas||METAS_DEF;
   if(norm(v)!==norm(m.anual)){toast('No coincide: escríbela completa');$('pIn').animate&&$('pIn').animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300});return}
   prim.n++;const req=m.reps||5;
-  $('pCount').textContent=prim.n+'/'+req;anillo($('pRing'),prim.n/req*100);
+  $('pCount').textContent=prim.n+'/'+req;$('pBar').style.width=Math.min(100,prim.n/req*100)+'%';
   $('pList').insertAdjacentHTML('afterbegin',`<div>${prim.n}. ${esc(v.trim())}</div>`);
-  $('pIn').value='';$('pIn').focus();
-  if(prim.n>=req){$('pFin').classList.remove('hide');$('pCount').textContent=prim.n+' ✓';if(prim.n===req){toast('¡Completo! Puedes seguir o terminar');celebrar(18)}}
+  $('pIn').value='';pInAlto();
+  if(prim.n<req){$('pIn').focus();return}
+  $('pCount').textContent=prim.n+' ✓';$('pIn').blur();$('pIn').classList.add('hide');$('pRepBtn').classList.add('hide');$('pList').classList.add('hide');
+  $('pAfi').classList.remove('hide');$('pFin').classList.remove('hide');afiMontar();celebrar(18);
+  setTimeout(()=>$('pAfi').scrollIntoView({behavior:'smooth',block:'start'}),250);
 }
 function primFin(){
-  const m=S.metas||METAS_DEF;if(prim.n<(m.reps||5))return;
+  const m=S.metas||METAS_DEF;if(prim.n<(m.reps||5)||afiVista<AFIRMACIONES.length-1)return;
   store.set('m7_prim',hoy());S.primingHoy=true;guardarS();marcar('prim');$('pIn').blur();$('oPrim').classList.remove('on');
   encolar('log',{tipo:'Priming',fila:[m.anual,prim.n,Math.round((Date.now()-prim.t0)/1000)]});
   celebrar();toast('Mente programada 🧠 A ganar el día');renderTodo();
@@ -2238,6 +2294,7 @@ function init(){
   $('mReps').oninput=e=>{$('vReps').textContent=e.target.value;rangoP(e.target)};
   $('pIn').onpaste=e=>{e.preventDefault();toast('Escríbela, no la pegues ✍️')};
   $('pIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();primRep()}};
+  $('pIn').oninput=pInAlto;
   $('pin').onkeydown=e=>{if(e.key==='Enter')login()};
   $('tdTxt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();guardarTar()}};
   ['remNew','homeNew'].forEach(id=>{const rn=$(id);rn.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();tarAgregar(id)}};rn.onblur=()=>{if(rn.value.trim())tarAgregar(id)}});
