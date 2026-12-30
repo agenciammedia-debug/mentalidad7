@@ -778,6 +778,10 @@ body.full .desc{display:none}
 .pres-emo button.on{background:var(--blue);box-shadow:0 0 0 2px var(--blue)}
 @media (prefers-color-scheme:dark){.fin-alertas span{color:#FFB340}.fc small.alerta{color:#FFB340}.aho{color:#FF8FC0!important}}
 .pres-tot{border-bottom:0;padding:12px 0 2px;margin-top:8px;border-top:.5px solid var(--sep)}
+
+.fin-in-r .mic.rec-k{background:var(--blue);color:#fff;animation:latidoA 1.1s ease-in-out infinite}
+@keyframes latidoA{0%,100%{box-shadow:0 0 0 0 rgba(0,122,255,.45)}50%{box-shadow:0 0 0 10px rgba(0,122,255,0)}}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 2px}.set-row span{font-size:16px}
 </style>
 </head>
 <body>
@@ -1093,7 +1097,7 @@ body.full .desc{display:none}
   <div class="card fin-res rv" id="finRes"></div>
   <div class="card fin-in rv">
     <div class="fin-in-r"><input id="t_fin" placeholder="Almuerzo 25 y taxi 12" enterkeyhint="send" autocomplete="off">
-      <button class="mic" id="d_fin" onclick="finVoz('t_fin',this)" aria-label="Registrar por voz"><svg><use href="#i-mic"/></svg></button>
+      <button class="mic" id="d_fin" onclick="finMic('t_fin',this)" aria-label="Registrar por voz"><svg><use href="#i-mic"/></svg></button>
       <button class="fin-send" onclick="finRapido('t_fin')" aria-label="Agregar"><svg><use href="#i-send"/></svg></button></div>
     <p class="hint">Di o escribe varios a la vez: "almuerzo 25 y taxi 12", "ahorré 200", "cobré 1500 de cliente", "cine 30 ayer".</p>
   </div>
@@ -1169,10 +1173,13 @@ body.full .desc{display:none}
   <div class="card rv"><div class="set-h c-rec"><div class="ic"><svg><use href="#i-wallet"/></svg></div><b>Presupuesto mensual</b></div>
     <p class="hint" id="ajPres">Sin presupuesto definido.</p>
     <div class="row"><button class="btn sm" onclick="go('presupuesto')">Editar presupuesto</button></div></div>
+  <div class="card rv"><div class="set-h c-orange"><div class="ic"><svg><use href="#i-mic"/></svg></div><b>Registro por voz</b></div>
+    <div class="set-row"><span>Micrófono directo</span><button class="sw" role="switch" id="swMic" aria-checked="false" onclick="micCambiar()"><i></i></button></div>
+    <p class="hint" id="micInfo"></p></div>
   <div class="card rv"><div class="set-h c-gray"><div class="ic"><svg><use href="#i-key"/></svg></div><b>Clave de acceso</b></div>
     <p class="hint">Solo si cambiaste la CLAVE en Apps Script.</p>
     <div class="row"><button class="btn sm" onclick="logout()">Cambiar clave</button></div></div>
-  <p class="foot">Mentalidad 7 · Versión 37</p>
+  <p class="foot">Mentalidad 7 · Versión 38</p>
 </section>
 
 <!-- ===================== BARRA INFERIOR ===================== -->
@@ -1333,7 +1340,7 @@ function finParsear(txt,apr,propias){
 const API_URL='https://script.google.com/macros/s/AKfycbzYOdh9rDbDg7uR2P_hMzrQnfEPk9h9K4KjwbfmoE22TbJlwL42tonw8b2EY2Cp1lRS0g/exec';
 /* ===== OneSignal: App ID (público). La REST API Key va SOLO en Code.gs ===== */
 const ONESIGNAL_APP_ID='377e1c1e-32d9-45a9-9b90-63451cf29835';
-const VERSION=37, APP_V=37, ATAJO='M7 Salud';
+const VERSION=37, APP_V=38, ATAJO='M7 Salud';
 
 /* ============================ UTILIDADES ============================ */
 const $=id=>document.getElementById(id);
@@ -2566,7 +2573,7 @@ function renderSync(){
   const el=$('syncInfo');if(el)el.textContent=COLA.length?`${COLA.length} cambio${COLA.length>1?'s':''} esperando conexión`:'Todo sincronizado'+(S.sync?' · '+fmtHora(S.sync):'');
   const h=$('hSync');if(h)h.textContent=COLA.length?`${COLA.length} cambio${COLA.length>1?'s':''} por sincronizar`:(S.sync?'sincronizado '+fmtHora(S.sync):'sin sincronizar');
 }
-function renderAjustes(){renderSync();pushEstado();elegirVozGuia(VOZ_GUIA);const P=limiteTotal();$('ajPres').textContent=P?'Gastos: '+soles(P,0)+' al mes · avisos al 80 % y 100 %.':'Sin presupuesto definido.'}
+function renderAjustes(){renderSync();pushEstado();elegirVozGuia(VOZ_GUIA);micAjustes();const P=limiteTotal();$('ajPres').textContent=P?'Gastos: '+soles(P,0)+' al mes · avisos al 80 % y 100 %.':'Sin presupuesto definido.'}
 async function sincronizarTodo(){toast('Sincronizando…');await cargar();renderSync();toast(COLA.length?'Sin conexión: se enviará después':'Todo sincronizado ✓')}
 const BASE=location.pathname.replace(/[^/]*$/,'');
 const OS_ON=!ONESIGNAL_APP_ID.startsWith('PEGA');
@@ -2835,6 +2842,35 @@ function finVoz(inpId,btn){
   finSR.onend=()=>{finEsc=false;$$('.mic.rec').forEach(b=>b.classList.remove('rec'));inp.placeholder=ph;const t=(final||inp.value).trim();if(t){inp.value=t;finRapido(inpId,true)}};
   try{finSR.start();finEsc=true;btn.classList.add('rec');inp.value='';inp.placeholder='Escuchando… di "café 50 soles"'}catch(e){finEsc=false;try{finSR.abort()}catch(_){}}
 }
+/* ---- Voz sin ventanas de permiso: dictado del teclado de iOS ----
+   Las apps web no pueden recordar el permiso del micrófono: iOS lo vuelve a pedir en cada uso.
+   El dictado del teclado es del sistema y nunca lo pide: tocas 🎤 de la app, luego 🎤 del teclado, hablas y se registra solo. */
+var micModo=store.get('m7_micmodo')||'teclado',micOk=false,dictando=null,dictT=null;
+try{navigator.permissions&&navigator.permissions.query({name:'microphone'}).then(r=>{micOk=r.state==='granted';r.onchange=()=>{micOk=r.state==='granted'}}).catch(()=>{})}catch(e){}
+const PAL_MONTO=/\d|\b(cero|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|diec\w+|veint\w+|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\w+cientos|quinientos|mil)\b/i;
+function finMic(inpId,btn){
+  if(micModo==='directo'||micOk){finVoz(inpId,btn);return}
+  const inp=$(inpId);
+  if(dictando===inpId){dictadoFin(true);return}
+  dictando=inpId;inp.dataset.ph=inp.dataset.ph||inp.placeholder;inp.value='';inp.placeholder='Toca 🎤 del teclado y di: café 50 soles';
+  btn.classList.add('rec-k');inp.focus();
+  if(!store.get('m7_dictadoayuda')){store.set('m7_dictadoayuda','1');toast('Toca el 🎤 de tu teclado y habla: se registra solo')}
+}
+function dictadoFin(enviar){
+  const id=dictando;if(!id)return;dictando=null;clearTimeout(dictT);
+  const inp=$(id);inp.placeholder=inp.dataset.ph||inp.placeholder;$$('.mic.rec-k').forEach(b=>b.classList.remove('rec-k'));
+  if(enviar&&inp.value.trim()){inp.blur();finRapido(id,true)}
+}
+document.addEventListener('input',e=>{
+  if(!dictando||e.target.id!==dictando)return;clearTimeout(dictT);
+  if(!PAL_MONTO.test(e.target.value))return;
+  dictT=setTimeout(()=>dictadoFin(true),1700);
+});
+document.addEventListener('focusout',e=>{if(dictando&&e.target.id===dictando)setTimeout(()=>{if(dictando===e.target.id)dictadoFin(!!e.target.value.trim()&&PAL_MONTO.test(e.target.value))},150)});
+function micCambiar(){micModo=micModo==='directo'?'teclado':'directo';store.set('m7_micmodo',micModo);micAjustes()}
+function micAjustes(){const d=micModo==='directo';$('swMic').setAttribute('aria-checked',String(d));
+  $('micInfo').textContent=d?'Un toque en 🎤 y hablas. iOS te pedirá permiso del micrófono cada vez (las apps web no pueden recordarlo).'
+    :'Sin ventanas de permiso: toca 🎤 de la app, luego 🎤 del teclado y di "café 50 soles". Se registra solo al terminar de hablar.'}
 /* ---- Inicio ---- */
 function renderFinHome(){
   normFin();
@@ -2849,7 +2885,7 @@ function renderFinHome(){
     <p class="fin-sub">Hoy ${soles(hoyG)}${a?` · Ahorrado ${soles(a,0)}`:''}${i?` · Ingresos ${soles(i,0)}`:''}</p>
     ${alertas.length?`<div class="fin-alertas">${alertas.slice(0,2).map(c=>`<span class="${nivel(pc[c]/l[c]*100)}">${emojiCat(c)} ${c} ${Math.round(pc[c]/l[c]*100)} %</span>`).join('')}</div>`:''}</div>
     <div class="fin-in-r mt8"><input id="t_finh" placeholder="Di o escribe: café 50 soles" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();finRapido('t_finh')}">
-      <button class="mic" onclick="finVoz('t_finh',this)" aria-label="Registrar por voz"><svg><use href="#i-mic"/></svg></button>
+      <button class="mic" onclick="finMic('t_finh',this)" aria-label="Registrar por voz"><svg><use href="#i-mic"/></svg></button>
       <button class="fin-send" onclick="finRapido('t_finh')" aria-label="Agregar"><svg><use href="#i-send"/></svg></button></div></div>`;
 }
 /* ---- Pantalla Finanzas ---- */
